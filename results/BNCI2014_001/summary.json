@@ -1,0 +1,48 @@
+{
+  "dataset": "BNCI2014_001",
+  "description": "BCI Competition IV 2a: 9 subjects, 4-class MI, 22 EEG, 2 sessions",
+  "chance": 0.25,
+  "n_subjects": 9,
+  "conditions": {
+    "within_avg": {
+      "mean": 0.6821334946561807,
+      "sd": 0.16217609525854337
+    },
+    "baseline": {
+      "mean": 0.60570987654321,
+      "sd": 0.1520744257038192
+    },
+    "ra_ts": {
+      "mean": 0.7037037037037037,
+      "sd": 0.1451159396728873
+    },
+    "ra_ts_cal_10pct": {
+      "mean": 0.7522349936143039,
+      "sd": 0.14417856664624662
+    },
+    "ra_ts_same_test_10pct": {
+      "mean": 0.7075351213282247,
+      "sd": 0.1410812566011754
+    },
+    "baseline_vs_ra_ts": {
+      "mean_diff_pp": 9.799382716049381,
+      "paired_t": -5.922310846046059,
+      "paired_p": 0.000352773660974389
+    },
+    "baseline_vs_ra_ts_cal_10pct": {
+      "mean_diff_pp": 14.652511707109408,
+      "paired_t": -11.2959085984992,
+      "paired_p": 3.394110122065279e-06
+    },
+    "baseline_vs_ra_ts_same_test_10pct": {
+      "mean_diff_pp": 10.182524478501493,
+      "paired_t": -7.924858684524604,
+      "paired_p": 4.673481045530734e-05
+    },
+    "ra_ts_same_test_10pct_vs_ra_ts_cal_10pct": {
+      "mean_diff_pp": 4.4699872286079145,
+      "paired_t": -4.394353744020401,
+      "paired_p": 0.0023040862093124713
+    }
+  }
+}

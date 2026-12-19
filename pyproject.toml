@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bci-cross-session-recalibration"
+version = "0.2.0"
+description = "Cross-session drift benchmark and calibration pipeline for EEG motor-imagery BCIs"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "BCI Cross-Session Recalibration Project"}]
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "scipy>=1.10",
+  "scikit-learn>=1.3",
+  "matplotlib>=3.7",
+  "mne>=1.6",
+  "moabb>=1.0",
+  "pyriemann>=0.6",
+]
+
+[project.scripts]
+bci-drift = "bci_drift_pipeline.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["bci_drift_pipeline*"]

@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+title: BCI Cross-Session Recalibration
+message: "Research prototype and benchmark; update repository fields before public release."
+type: software
+authors:
+  - name: "BCI Cross-Session Recalibration Project"
+version: 0.2.0
+license: MIT
+date-released: "2026-12-19"
+abstract: >-
+  A reproducible benchmark for cross-session drift in EEG motor-imagery BCIs,
+  with Riemannian alignment, Euclidean alignment, CORAL, and optional
+  target-session calibration, plus a summary of related invasive BCI analyses.

@@ -1,0 +1,75 @@
+{
+  "dataset": "Zhou2016",
+  "description": "Zhou2016: 4 subjects, 3-class MI (left/right/feet), 14 EEG, 3 sessions, 250 Hz",
+  "chance": 0.3333333333333333,
+  "n_subjects": 4,
+  "conditions": {
+    "within_avg": {
+      "mean": 0.7998379985207943,
+      "sd": 0.06482678476988012
+    },
+    "baseline": {
+      "mean": 0.6717476827586648,
+      "sd": 0.10512252740434541
+    },
+    "ea": {
+      "mean": 0.7523248417680324,
+      "sd": 0.07247275757118998
+    },
+    "ra_ts": {
+      "mean": 0.7933760001260649,
+      "sd": 0.05725423269824079
+    },
+    "coral": {
+      "mean": 0.7662762012817508,
+      "sd": 0.04840616148482046
+    },
+    "csp_cal_10pct": {
+      "mean": 0.7989858906525573,
+      "sd": 0.04991049225158007
+    },
+    "ra_ts_cal_10pct": {
+      "mean": 0.8198192239858907,
+      "sd": 0.05128730283030386
+    },
+    "ra_ts_same_test_10pct": {
+      "mean": 0.7672315917107584,
+      "sd": 0.054192670238632654
+    },
+    "baseline_vs_ea": {
+      "mean_diff_pp": 8.057715900936763,
+      "paired_t": -4.2418097412810365,
+      "paired_p": 0.02399366994873411
+    },
+    "baseline_vs_ra_ts": {
+      "mean_diff_pp": 12.162831736740012,
+      "paired_t": -3.9537284682145986,
+      "paired_p": 0.028873244700758846
+    },
+    "baseline_vs_coral": {
+      "mean_diff_pp": 9.452851852308605,
+      "paired_t": -2.9372349116888175,
+      "paired_p": 0.06064532109750517
+    },
+    "baseline_vs_csp_cal_10pct": {
+      "mean_diff_pp": 12.723820789389254,
+      "paired_t": -4.384061697697587,
+      "paired_p": 0.021975450424264617
+    },
+    "baseline_vs_ra_ts_cal_10pct": {
+      "mean_diff_pp": 14.80715412272259,
+      "paired_t": -4.405947147904713,
+      "paired_p": 0.021684701036663222
+    },
+    "baseline_vs_ra_ts_same_test_10pct": {
+      "mean_diff_pp": 9.54839089520936,
+      "paired_t": -3.3786157218601214,
+      "paired_p": 0.04313540718393442
+    },
+    "ra_ts_same_test_10pct_vs_ra_ts_cal_10pct": {
+      "mean_diff_pp": 5.25876322751323,
+      "paired_t": -5.646939345844659,
+      "paired_p": 0.01099137722566887
+    }
+  }
+}

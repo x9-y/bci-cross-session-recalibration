@@ -1,0 +1,94 @@
+{
+  "n_sessions": 13,
+  "n_pairs": 140,
+  "conditions": {
+    "raw_random_mean_r2": {
+      "mean": 0.018022996836673816,
+      "sd": 0.020655289418453193
+    },
+    "raw_oracle_r2": {
+      "mean": 0.04753036820183376,
+      "sd": 0.021428406805199484
+    },
+    "raw_max_pred_var_r2": {
+      "mean": 0.02600744109841317,
+      "sd": 0.02612793955603814
+    },
+    "raw_max_pred_range_r2": {
+      "mean": 0.02331756135847557,
+      "sd": 0.03130167257528562
+    },
+    "raw_max_pred_speed_r2": {
+      "mean": 0.020821273953694378,
+      "sd": 0.028023859512198986
+    },
+    "raw_max_calib_bins_r2": {
+      "mean": 0.02351571866546807,
+      "sd": 0.027362666965148268
+    },
+    "raw_oracle_r2_vs_random": {
+      "mean_diff_pp": 2.950737136515995,
+      "paired_p": 2.0954962758891457e-85
+    },
+    "raw_max_pred_var_r2_vs_random": {
+      "mean_diff_pp": 0.7984444261739353,
+      "paired_p": 1.100455029787687e-06
+    },
+    "raw_max_pred_range_r2_vs_random": {
+      "mean_diff_pp": 0.5294564521801748,
+      "paired_p": 0.005638492509468085
+    },
+    "raw_max_pred_speed_r2_vs_random": {
+      "mean_diff_pp": 0.27982771170205645,
+      "paired_p": 0.11485899729450373
+    },
+    "raw_max_calib_bins_r2_vs_random": {
+      "mean_diff_pp": 0.5492721828794257,
+      "paired_p": 0.0016446674752613887
+    },
+    "ea_random_mean_r2": {
+      "mean": 0.011708372807046627,
+      "sd": 0.013537224400575094
+    },
+    "ea_oracle_r2": {
+      "mean": 0.03769311339311014,
+      "sd": 0.014279214037684923
+    },
+    "ea_max_pred_var_r2": {
+      "mean": 0.017155049788226975,
+      "sd": 0.019012883917341454
+    },
+    "ea_max_pred_range_r2": {
+      "mean": 0.01764216219842302,
+      "sd": 0.020550035212838182
+    },
+    "ea_max_pred_speed_r2": {
+      "mean": 0.015283898411080304,
+      "sd": 0.02212644031874883
+    },
+    "ea_max_calib_bins_r2": {
+      "mean": 0.01806651876380141,
+      "sd": 0.02004151197392622
+    },
+    "ea_oracle_r2_vs_random": {
+      "mean_diff_pp": 2.5984740586063504,
+      "paired_p": 2.3152351221146695e-88
+    },
+    "ea_max_pred_var_r2_vs_random": {
+      "mean_diff_pp": 0.5446676981180348,
+      "paired_p": 0.00016767824805960786
+    },
+    "ea_max_pred_range_r2_vs_random": {
+      "mean_diff_pp": 0.5933789391376393,
+      "paired_p": 8.92881745868182e-05
+    },
+    "ea_max_pred_speed_r2_vs_random": {
+      "mean_diff_pp": 0.3575525604033675,
+      "paired_p": 0.026674257842481102
+    },
+    "ea_max_calib_bins_r2_vs_random": {
+      "mean_diff_pp": 0.6358145956754782,
+      "paired_p": 1.0687818913485525e-05
+    }
+  }
+}

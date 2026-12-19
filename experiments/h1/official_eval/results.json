@@ -1,0 +1,35 @@
+{
+  "setting": "FALCON H1 local minival; held-in subset; not official hidden test",
+  "official_sklearn_baseline": {
+    "held_in_r2_mean": 0.19367813329305597,
+    "held_in_r2_std": 0.04046115547245261,
+    "normalized_latency": 0.10104227020453313
+  },
+  "custom_minival_raw": {
+    "held_in_r2_mean": 0.14030228120585284,
+    "held_in_r2_std": 0.07304150291886487
+  },
+  "custom_minival_label_free_alignment": {
+    "held_in_r2_mean": 0.10171047473947208,
+    "held_in_r2_std": 0.08013356578727698
+  },
+  "official_sklearn_heldout_calib_proxy": {
+    "held_out_r2_mean": 0.10454742388246675,
+    "held_out_r2_std": 0.02683651141059701,
+    "normalized_latency": 0.09603095420998883
+  },
+  "custom_heldout_calib_proxy_raw": {
+    "held_out_r2_mean": -0.2942550661225271,
+    "held_out_r2_std": 0.22419771716568948
+  },
+  "custom_heldout_calib_proxy_label_free_alignment": {
+    "held_out_r2_mean": -0.15268295205065183,
+    "held_out_r2_std": 0.07922810629267334
+  },
+  "notes": [
+    "Custom decoder is an offline/transductive adapter, not a streaming leaderboard submission.",
+    "Official baseline values match the local minival run of the official sample decoder.",
+    "The custom raw model uses a different training/preprocessing pipeline than the official baseline.",
+    "Held-out-calib proxy results use all 14 held-out-calib sessions (3 trials each); they are exploratory, not the hidden test."
+  ]
+}

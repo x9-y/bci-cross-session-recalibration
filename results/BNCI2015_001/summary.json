@@ -1,0 +1,48 @@
+{
+  "dataset": "BNCI2015_001",
+  "description": "BNCI2015-001: 12 subjects, 2-class MI, 13 EEG, 2-3 sessions, 512 Hz",
+  "chance": 0.5,
+  "n_subjects": 12,
+  "conditions": {
+    "within_avg": {
+      "mean": 0.8141666666666666,
+      "sd": 0.10800766901316113
+    },
+    "baseline": {
+      "mean": 0.7561111111111111,
+      "sd": 0.12871516069442865
+    },
+    "ra_ts": {
+      "mean": 0.81625,
+      "sd": 0.13006675636422674
+    },
+    "ra_ts_cal_10pct": {
+      "mean": 0.8337962962962964,
+      "sd": 0.10604507261590695
+    },
+    "ra_ts_same_test_10pct": {
+      "mean": 0.8076388888888889,
+      "sd": 0.12421541085570512
+    },
+    "baseline_vs_ra_ts": {
+      "mean_diff_pp": 6.013888888888886,
+      "paired_t": -4.049334214323034,
+      "paired_p": 0.0019177270784266306
+    },
+    "baseline_vs_ra_ts_cal_10pct": {
+      "mean_diff_pp": 7.768518518518512,
+      "paired_t": -4.5728413969739075,
+      "paired_p": 0.0007996509549405118
+    },
+    "baseline_vs_ra_ts_same_test_10pct": {
+      "mean_diff_pp": 5.152777777777773,
+      "paired_t": -3.1836369757549337,
+      "paired_p": 0.008704602587343816
+    },
+    "ra_ts_same_test_10pct_vs_ra_ts_cal_10pct": {
+      "mean_diff_pp": 2.615740740740739,
+      "paired_t": -3.3184444694147843,
+      "paired_p": 0.0068501630149173315
+    }
+  }
+}

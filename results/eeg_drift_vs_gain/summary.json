@@ -1,0 +1,89 @@
+{
+  "n_subjects": 34,
+  "associations": {
+    "ra_ts_gain__pooled": {
+      "n": 34,
+      "spearman_rho": 0.6665138685507556,
+      "spearman_p": 1.680975550587913e-05,
+      "pearson_r": 0.7192076170572939,
+      "pearson_p": 1.6493035445280215e-06
+    },
+    "ra_ts_gain__BCI IV 2a": {
+      "n": 9,
+      "spearman_rho": 0.6166666666666666,
+      "spearman_p": 0.07692880993776312,
+      "pearson_r": 0.40266941501242676,
+      "pearson_p": 0.2825995147274565
+    },
+    "ra_ts_gain__BCI IV 2b": {
+      "n": 9,
+      "spearman_rho": 0.5833333333333334,
+      "spearman_p": 0.09918581647988327,
+      "pearson_r": 0.571740682610595,
+      "pearson_p": 0.10774914426862474
+    },
+    "ra_ts_gain__BNCI2015-001": {
+      "n": 12,
+      "spearman_rho": 0.8441343943477072,
+      "spearman_p": 0.000554261681934714,
+      "pearson_r": 0.7612404032479799,
+      "pearson_p": 0.004026644974849881
+    },
+    "ra_ts_gain__Zhou2016": {
+      "n": 4,
+      "spearman_rho": 1.0,
+      "spearman_p": 0.0,
+      "pearson_r": 0.99865317798032,
+      "pearson_p": 0.0013468220196799496
+    },
+    "cal_gain_over_same_test__pooled": {
+      "n": 34,
+      "spearman_rho": 0.5120367206071658,
+      "spearman_p": 0.0019640176022181913,
+      "pearson_r": 0.50479044825705,
+      "pearson_p": 0.002329931253452929
+    },
+    "cal_gain_over_same_test__BCI IV 2a": {
+      "n": 9,
+      "spearman_rho": 0.20083857810137354,
+      "spearman_p": 0.6043593545214949,
+      "pearson_r": 0.2355691873572946,
+      "pearson_p": 0.5417442913751289
+    },
+    "cal_gain_over_same_test__BCI IV 2b": {
+      "n": 9,
+      "spearman_rho": 0.2833333333333333,
+      "spearman_p": 0.46003032896572005,
+      "pearson_r": 0.23847229092836358,
+      "pearson_p": 0.5366261031579328
+    },
+    "cal_gain_over_same_test__BNCI2015-001": {
+      "n": 12,
+      "spearman_rho": 0.3380365512979194,
+      "spearman_p": 0.28251685272908306,
+      "pearson_r": 0.482858286516493,
+      "pearson_p": 0.11181901299005263
+    },
+    "cal_gain_over_same_test__Zhou2016": {
+      "n": 4,
+      "spearman_rho": 0.6000000000000001,
+      "spearman_p": 0.4,
+      "pearson_r": 0.7533558581208687,
+      "pearson_p": 0.24664414187913142
+    },
+    "ra_ts_gain__dataset_centered": {
+      "n": 34,
+      "spearman_rho": 0.6555122641180058,
+      "spearman_p": 2.579093154994932e-05,
+      "pearson_r": 0.6477078262095394,
+      "pearson_p": 3.458500868448733e-05
+    },
+    "cal_gain_over_same_test__dataset_centered": {
+      "n": 34,
+      "spearman_rho": 0.3555216155618709,
+      "spearman_p": 0.0390700901972295,
+      "pearson_r": 0.37460178662839877,
+      "pearson_p": 0.029053616457041583
+    }
+  }
+}

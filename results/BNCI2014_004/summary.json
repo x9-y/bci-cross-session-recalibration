@@ -1,0 +1,75 @@
+{
+  "dataset": "BNCI2014_004",
+  "description": "BCI Competition IV 2b: 9 subjects, 2-class MI, 3 EEG, 5 sessions",
+  "chance": 0.5,
+  "n_subjects": 9,
+  "conditions": {
+    "within_avg": {
+      "mean": 0.669861111111111,
+      "sd": 0.1220927541871343
+    },
+    "baseline": {
+      "mean": 0.6262235449735449,
+      "sd": 0.10298845813853767
+    },
+    "ea": {
+      "mean": 0.642514880952381,
+      "sd": 0.11465247001084755
+    },
+    "ra_ts": {
+      "mean": 0.6577298280423282,
+      "sd": 0.12488189864224992
+    },
+    "coral": {
+      "mean": 0.6495155423280424,
+      "sd": 0.12331245238275497
+    },
+    "csp_cal_10pct": {
+      "mean": 0.6755511463844797,
+      "sd": 0.1312946241274512
+    },
+    "ra_ts_cal_10pct": {
+      "mean": 0.6894786155202822,
+      "sd": 0.1392131994432871
+    },
+    "ra_ts_same_test_10pct": {
+      "mean": 0.6754519400352734,
+      "sd": 0.13686167459756252
+    },
+    "baseline_vs_ea": {
+      "mean_diff_pp": 1.6291335978835992,
+      "paired_t": -2.231211946900956,
+      "paired_p": 0.056190637875341044
+    },
+    "baseline_vs_ra_ts": {
+      "mean_diff_pp": 3.1506283068783123,
+      "paired_t": -3.0067757000193063,
+      "paired_p": 0.01689633056612521
+    },
+    "baseline_vs_coral": {
+      "mean_diff_pp": 2.3291997354497402,
+      "paired_t": -2.1613239620965286,
+      "paired_p": 0.06265999856875866
+    },
+    "baseline_vs_csp_cal_10pct": {
+      "mean_diff_pp": 4.932760141093474,
+      "paired_t": -3.738563011994731,
+      "paired_p": 0.005717123320579046
+    },
+    "baseline_vs_ra_ts_cal_10pct": {
+      "mean_diff_pp": 6.325507054673723,
+      "paired_t": -3.846924043103416,
+      "paired_p": 0.0048988451417141445
+    },
+    "baseline_vs_ra_ts_same_test_10pct": {
+      "mean_diff_pp": 4.922839506172845,
+      "paired_t": -3.043339097833998,
+      "paired_p": 0.015981970994445954
+    },
+    "ra_ts_same_test_10pct_vs_ra_ts_cal_10pct": {
+      "mean_diff_pp": 1.402667548500878,
+      "paired_t": -3.363822277763773,
+      "paired_p": 0.009875632136856955
+    }
+  }
+}
