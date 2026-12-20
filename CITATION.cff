@@ -4,7 +4,7 @@ message: "Research prototype and benchmark; update repository fields before publ
 type: software
 authors:
   - name: "BCI Cross-Session Recalibration Project"
-version: 0.2.1
+version: 0.2.2
 license: MIT
 date-released: "2026-12-20"
 abstract: >-

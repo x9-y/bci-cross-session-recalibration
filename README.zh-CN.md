@@ -7,19 +7,20 @@
 ## 内容
 
 - `bci_drift_pipeline/`：可安装的 EEG 跨 session 评估包
-  - 通过 MOABB 加载/预处理四个公开运动想象数据集；
+  - 加载/预处理五个公开运动想象数据集（四个 MOABB 数据集 + 通过 NEMAR 获取的 Kaya2018）；
   - 方法：CSP+LDA baseline、EA、RA-TS、CORAL；
   - 可选目标 session 校准（`csp_cal`、`ra_ts_cal`）；
   - 提供 CLI、CSV/JSON 输出和对比图。
 - `experiments/h1/`：FALCON H1 分析脚本（数据不随仓库分发，需按 DUA 自行获取）。
-- `experiments/eeg_label_efficiency.py`、`experiments/eeg_drift_vs_gain.py`：EEG 标签效率扫描和“漂移-校准收益”逐被试分析。
+- `experiments/eeg_label_efficiency.py`、`experiments/eeg_drift_vs_gain.py`：EEG 标签效率扫描和“漂移-校准收益”逐被试分析（原始四个数据集）。
+- `bci_drift_pipeline/kaya_nemar.py`、`results/Kaya2018/`：第五个 EEG 数据集适配器与 5 名可跨 session 被试的结果。
 - `submission/h1_fewshot/`：带逐 session 输出校准的流式 `BCIDecoder`、拟合/验证脚本和 Dockerfile（模型与校准文件不随仓库分发）。
-- `results/`：四个数据集的逐被试结果，包含 BCI IV 2b（9 名被试）和 Zhou2016（4 名被试）的完整示例运行。
+- `results/`：五个数据集的逐被试结果，包含 Kaya2018（5 名可跨 session 被试）、BCI IV 2b（9 名被试）和 Zhou2016（4 名被试）。
 - `docs/results-summary.md`：EEG 与有创 H1 结果摘要（英文）。
 - `docs/technical-report-draft.md`：英文技术报告/预印本草稿（工作稿，未同行评审）。
 - `docs/figures/`：草稿中使用的结果图。
 - `docs/collaboration-brief-en.md`、`docs/collaboration-brief-zh.md`：合作 one-pager。
-- `docs/data-and-ethics.md`：数据来源、许可与限制。
+- `docs/data-and-ethics.md`：数据来源、许可与限制；`docs/h2-feasibility.md`：FALCON H2 数据/环境可行性说明（无 H2 解码结果）。
 - `tests/`：基础单元/冒烟测试。
 
 ## 快速开始
@@ -51,10 +52,11 @@ python -m bci_drift_pipeline --dataset BNCI2014_001 --subjects 1 `
 | BNCI2015-001（12 人，2 类） | 81.4% | 75.6% | 78.8% | 81.6% | **83.4%** |
 | BCI IV 2b（9 人，2 类） | 67.0% | 62.6% | 64.3% | 65.8% | **68.9%** |
 | Zhou2016（4 人，3 类） | 80.0% | 67.2% | 75.2% | 79.3% | **82.0%** |
+| Kaya2018（5 人，3 类，1 s trial） | 55.7% | 43.2% | 45.8% | 49.9% | **58.9%** |
 
 详见 [docs/results-summary.md](docs/results-summary.md)。
 
-标签效率扫描显示：四套 EEG 数据上，**只用 5% 的目标 session 标签即可达到 10% 标签的效果**；详见 [docs/results-summary.md](docs/results-summary.md) 和 `results/eeg_label_efficiency/`。
+标签效率扫描显示：原始四套 EEG 数据上，**只用 5% 的目标 session 标签即可达到 10% 标签的效果**；Kaya2018 作为第五个数据集只在默认 10% 标签预算下评测。详见 [docs/results-summary.md](docs/results-summary.md) 和 `results/eeg_label_efficiency/`。
 
 ## 有创 H1 摘要
 

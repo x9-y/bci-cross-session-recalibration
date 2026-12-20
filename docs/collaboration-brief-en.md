@@ -6,11 +6,12 @@ Intracortical BCI decoders degrade across days: neural activity, electrode yield
 
 ## What we have
 
-- A reproducible EEG cross-session benchmark across four public datasets:
+- A reproducible EEG cross-session benchmark across five public datasets:
   - **RA-TS** (Riemannian alignment + tangent space) improved cross-session accuracy on BCI IV 2a from 60.6% to 70.4%, on BNCI2015-001 from 75.6% to 81.6%, and on BCI IV 2b from 62.6% to 65.8%.
   - Adding **10% target-session labels** further improved RA-TS to 75.2%, 83.4%, and 68.9% respectively.
   - A fourth dataset, Zhou2016 (4 participants, 3-class, 3 sessions), replicated the direction: RA-TS 67.2% → 79.3% and RA-TS + 10% labels 82.0%.
-  - A label-efficiency sweep showed that **5% target labels matched 10%** on all four datasets.
+  - A fifth dataset, Kaya2018 (5 cross-session participants; 1 s trials), replicated the direction: baseline 43.2%, RA-TS 49.9%, RA-TS + 10% labels 58.9%.
+  - A label-efficiency sweep showed that **5% target labels matched 10%** on the original four datasets; Kaya2018 was evaluated at 10%.
   - An installable pipeline, tests, and example results: this repository.
 - Exploratory FALCON H1 analyses (T5, Utah arrays):
   - Under the official-style metric (full eval_mask, variance-weighted R²), EA reduced severe cross-day negative transfer (raw −1.71 → EA −0.60 R²).
@@ -20,7 +21,7 @@ Intracortical BCI decoders degrade across days: neural activity, electrode yield
   - The official FALCON local minival baseline was **Held In R² = 0.1937 ± 0.0405** (official sklearn sample decoder).
   - These are held-in cross-day results; a stricter held-out-calib cross-file test did not show a calibration gain, so external/hidden validation is still required.
 - A clear negative result: naive label-free output distribution alignment helps, but is absorbed by supervised per-dimension affine calibration; and naive pseudo-labelling did not help on EEG.
-- A working technical report draft: `docs/technical-report-draft.md` in this repository. It is not peer reviewed and is intended as a basis for discussion.
+- A clean manuscript draft: `docs/manuscript.md` in this repository (with `docs/technical-report-draft.md` retained as the detailed working draft). It is not peer reviewed and is intended as a basis for discussion.
 
 ## Proposed collaboration
 

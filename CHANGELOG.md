@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.2 — 2026-12-20
+
+- Added Kaya2018 as a fifth public EEG dataset via the NEMAR mirror (five cross-session participants; 1 s trials): baseline 43.2%, RA-TS 49.9%, RA-TS + 10% labels 58.9%.
+- Added a FALCON H2 data/environment feasibility note (local data are insufficient for a cross-session H2 experiment; no H2 score is claimed).
+- Added shared-unit-loss and per-unit gain-drift robustness simulations for H1.
+- Added label-free cross-session meta-calibration and a global affine prior.
+- Added exploratory Ridge vs MLP and Nystroem-RBF nonlinear decoder comparison (LODO; 13 targets).
+- Added a clean formal manuscript draft (`docs/manuscript.md`).
+
 ## 0.2.1 — 2026-12-20
 
 - Added multi-session source decoders for FALCON H1 calibration: leave-one-session-out and leave-one-date-out, with 1/2/3/5 target trials under the official-style metric.

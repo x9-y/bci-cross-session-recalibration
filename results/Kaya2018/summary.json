@@ -1,0 +1,66 @@
+{
+  "dataset": "Kaya2018",
+  "description": "Kaya2018: 7 subjects (5 with >=2 sessions), 3-class left/right/passive, 19 EEG, 1 s trials; NEMAR nm000137",
+  "chance": 0.3333333333333333,
+  "n_subjects": 5,
+  "conditions": {
+    "within_avg": {
+      "mean": 0.5569940857087454,
+      "sd": 0.08904797879656398
+    },
+    "baseline": {
+      "mean": 0.4319212079538663,
+      "sd": 0.0834204031075216
+    },
+    "ea": {
+      "mean": 0.4584271021280819,
+      "sd": 0.085900014862225
+    },
+    "ra_ts": {
+      "mean": 0.499453508545615,
+      "sd": 0.10223306792221441
+    },
+    "csp_cal_10pct": {
+      "mean": 0.5229166666666667,
+      "sd": 0.09419245016247185
+    },
+    "ra_ts_cal_10pct": {
+      "mean": 0.5890586419753087,
+      "sd": 0.11336083785897991
+    },
+    "ra_ts_same_test_10pct": {
+      "mean": 0.5056867283950617,
+      "sd": 0.10245270447101698
+    },
+    "baseline_vs_ea": {
+      "mean_diff_pp": 2.6505894174215694,
+      "paired_t": -2.4499305134324687,
+      "paired_p": 0.07045055379748792
+    },
+    "baseline_vs_ra_ts": {
+      "mean_diff_pp": 6.753230059174867,
+      "paired_t": -5.107200843173091,
+      "paired_p": 0.006947680773751017
+    },
+    "baseline_vs_csp_cal_10pct": {
+      "mean_diff_pp": 9.099545871280043,
+      "paired_t": -4.447504893045224,
+      "paired_p": 0.011268410091422704
+    },
+    "baseline_vs_ra_ts_cal_10pct": {
+      "mean_diff_pp": 15.713743402144237,
+      "paired_t": -5.7689543678372965,
+      "paired_p": 0.004481416140616192
+    },
+    "baseline_vs_ra_ts_same_test_10pct": {
+      "mean_diff_pp": 7.376552044119547,
+      "paired_t": -5.403449025064476,
+      "paired_p": 0.005679152119145058
+    },
+    "ra_ts_same_test_10pct_vs_ra_ts_cal_10pct": {
+      "mean_diff_pp": 8.33719135802469,
+      "paired_t": -5.357263074402004,
+      "paired_p": 0.005857050106519812
+    }
+  }
+}

@@ -5,6 +5,8 @@ from typing import Any
 
 from moabb.datasets import BNCI2014_001, BNCI2014_004, BNCI2015_001, Zhou2016
 
+from .kaya_nemar import Kaya2018NEMAR
+
 
 @dataclass(frozen=True)
 class DatasetSpec:
@@ -49,6 +51,15 @@ DATASET_SPECS = {
         chance=1.0 / 3.0,
         target_sfreq=250.0,
         description="Zhou2016: 4 subjects, 3-class MI (left/right/feet), 14 EEG, 3 sessions, 250 Hz",
+    ),
+    "Kaya2018": DatasetSpec(
+        name="Kaya2018",
+        dataset_cls=Kaya2018NEMAR,
+        chance=1.0 / 3.0,
+        target_sfreq=250.0,
+        tmin=0.0,
+        tmax=1.0,
+        description="Kaya2018: 7 subjects (5 with >=2 sessions), 3-class left/right/passive, 19 EEG, 1 s trials; NEMAR nm000137",
     ),
 }
 

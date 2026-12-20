@@ -4,7 +4,7 @@
 
 ## 1. Scalp EEG cross-session drift
 
-Four public datasets, MOABB preprocessing, CSP+LDA / Riemannian classifiers.
+Five public datasets: the original four MOABB datasets plus Kaya2018 (NEMAR nm000137, task-imagery), with CSP+LDA / Riemannian classifiers. Kaya2018 has five participants with multiple sessions (subjects 1 and 4 are single-session; subject 6 session 0 lacks passive trials and is excluded); its 1 s trials require a shorter epoch.
 
 | Dataset | Subjects | Within-session | Baseline | EA | RA-TS | RA-TS + 10% labels |
 |---|---:|---:|---:|---:|---:|---:|
@@ -12,6 +12,7 @@ Four public datasets, MOABB preprocessing, CSP+LDA / Riemannian classifiers.
 | BNCI2015-001 (2-class MI) | 12 | 81.4% | 75.6% | 78.8% | 81.6% | **83.4%** |
 | BCI IV 2b (2-class MI) | 9 | 67.0% | 62.6% | 64.3% | 65.8% | **68.9%** |
 | Zhou2016 (3-class MI) | 4 | 80.0% | 67.2% | 75.2% | 79.3% | **82.0%** |
+| Kaya2018 (3-class MI, 1 s) | 5 | 55.7% | 43.2% | 45.8% | 49.9% | **58.9%** |
 
 Key comparisons:
 
@@ -21,6 +22,7 @@ Key comparisons:
   RA-TS + 10% labels: 83.4% (same-test RA-TS no-label: 80.8%).
 - BCI IV 2b: baseline → RA-TS: 62.6% → 65.8% (p ≈ 0.017); RA-TS + 10% labels: 68.9%.
 - Zhou2016: baseline → RA-TS: 67.2% → 79.3% (p ≈ 0.029; 4/4 participants improved); RA-TS + 10% labels: 82.0% vs 76.7% same-test no-label (p ≈ 0.011). Small n = 4; preliminary.
+- Kaya2018: baseline → RA-TS: 43.2% → 49.9% (6.8 pp; paired p ≈ 0.0069; 5 cross-session participants); RA-TS + 10% labels: 58.9% vs 50.6% same-test no-label (8.3 pp; p ≈ 0.0059). Small n = 5; exploratory and not part of the multiple-comparison family.
 - EA is generally smaller and less stable than RA-TS; CORAL is intermediate.
 - Naive high-confidence pseudo-labelling of top-30 trials underperformed the baseline.
 - Active trial selection did not significantly outperform random trial selection in the 2a experiment.
@@ -35,7 +37,7 @@ Key comparisons:
 | BCI IV 2b (2-class) | 66.5 | 69.2 | 68.9 | 68.0 | 67.0 |
 | Zhou2016 (3-class) | 78.7 | 81.5 | 82.0 | 82.5 | 84.1 |
 
-Using 5% target labels matched 10% on all four datasets (paired differences: 0.04 pp, −0.09 pp, −0.22 pp, 0.46 pp; all p > 0.72). Even 2.5% (roughly 4–7 target trials) was within 3.3 pp of 10%; increasing to 40% did not help consistently. This supports a practical recipe of around 5% target-session labels.
+Using 5% target labels matched 10% on the original four datasets (paired differences: 0.04 pp, −0.09 pp, −0.22 pp, 0.46 pp; all p > 0.72). Even 2.5% (roughly 4–7 target trials) was within 3.3 pp of 10%; increasing to 40% did not help consistently. This supports a practical recipe of around 5% target-session labels. Kaya2018 was evaluated only at the 10% budget.
 
 ![Target-label efficiency curve](figures/eeg_label_efficiency.png)
 
@@ -58,11 +60,11 @@ All 16 configuration × dataset combinations remained positive. Absolute accurac
 - The 5% vs 10% label-efficiency tests were not statistically distinguishable (all p_holm = 1.0; CIs −1.83 to +2.07 pp), which is absence of evidence for a difference, not proof of equivalence.
 - All 8 multi-session H1 and all 8 online H1 calibration tests remained significant after Holm correction (max p_holm = 0.045 and 0.014; all CIs excluded 0).
 
-Caveats: simple classifiers, public data, per-subject averages; preprocessing sensitivity varied band-pass/window and CSP components separately rather than in a full factorial design; Zhou2016 has only 4 participants; not a state-of-the-art comparison.
+Caveats: simple classifiers, public data, per-subject averages; preprocessing sensitivity varied band-pass/window and CSP components separately rather than in a full factorial design; Zhou2016 has only 4 participants and Kaya2018 has 5 cross-session participants with 1 s trials; not a state-of-the-art comparison.
 
 ### 1.1 Participant-level drift and calibration benefit (exploratory)
 
-Across 34 participants from the four datasets, larger cross-session drift (within-session minus baseline accuracy) was associated with a larger calibration benefit (RA-TS + 10% labels minus RA-TS on the same test trials): Spearman ρ = 0.51, p = 0.002. The association remained after dataset-centering (ρ = 0.36, p = 0.039) and after partialling out baseline accuracy (r = 0.48, p = 0.004), but it weakened after excluding the four Zhou2016 participants (dataset-centered ρ = 0.30, p = 0.10), and per-dataset correlations were not individually significant. Treat this as exploratory; it suggests calibration may be most useful for participants with larger drift. See `results/eeg_drift_vs_gain/` and Figure 4 in the draft.
+Across 34 participants from the original four datasets, larger cross-session drift (within-session minus baseline accuracy) was associated with a larger calibration benefit (RA-TS + 10% labels minus RA-TS on the same test trials): Spearman ρ = 0.51, p = 0.002. The association remained after dataset-centering (ρ = 0.36, p = 0.039) and after partialling out baseline accuracy (r = 0.48, p = 0.004), but it weakened after excluding the four Zhou2016 participants (dataset-centered ρ = 0.30, p = 0.10), and per-dataset correlations were not individually significant. Treat this as exploratory; it suggests calibration may be most useful for participants with larger drift. See `results/eeg_drift_vs_gain/` and Figure 4 in the draft.
 
 ## 2. Invasive FALCON H1 (draft data)
 
@@ -115,7 +117,15 @@ All 39/39 target × seed cases improved for leave-one-date-out at every budget; 
 
 **Test-time unit dropout.** Replacing 10–50% of target-session units with the source training mean reduced zero-shot R² but did not eliminate calibration gains. At 50% dropout, leave-one-session-out zero-shot R² fell from 0.106 to 0.012 and 3-trial calibration reached 0.086; leave-one-date-out fell from −0.011 to −0.044 and calibrated to 0.077. At 3 trials, gains were 6.3–7.9 pp (LOSO) and 12.1–17.3 pp (LODO) across dropout levels.
 
+**More realistic hardware drift.** In shared unit loss, the same units were removed from source training and target testing, and source models were retrained. With 25%/50% units dropped, 3-trial calibration reached 0.142/0.096 (LOSO) and 0.126/0.084 (LODO), versus zero-shot 0.073/0.037 and −0.048/−0.070. Under per-unit multiplicative gain drift (σ=0.1/0.2/0.3), 3-trial calibration reached 0.175/0.170/0.162 (LOSO) and 0.157/0.153/0.146 (LODO), despite severe zero-shot degradation (up to −0.434/−0.594).
+
 **Sequential online calibration.** With target trials arriving in random order and the affine calibration refitted after each labelled trial (13 targets × 5 permutations, multi-session source), mean R² increased from 0.131/0.116 after 1 trial to 0.186/0.167 after 5 trials for leave-one-session-out/leave-one-date-out. Target-level paired tests were significant at each step; most gain was obtained by 2–3 trials.
+
+**FALCON H2 feasibility.** No H2 decoding result is reported. Only 1 of 21 held-in-minival sessions was available locally; the full dataset is 1.225 GB and transfers were very slow. H2 is a sequence-decoding (CER/WER) task with no H2 decoder in the public repo. See [h2-feasibility.md](h2-feasibility.md).
+
+**Meta-calibration (label-free calibration transfer).** A leave-one-date-out Ridge meta-model mapping target/source prediction-shift features to 14 affine parameters reached R² 0.138 versus −0.009 zero-shot; a global affine prior reached 0.137. Target-specific calibration reached 0.114/0.158/0.164 with 1/3/5 trials and 0.185 with full-target oracle calibration. Nearly all label-free gain came from the global prior rather than shift features. Exploratory (13 targets, 6 dates).
+
+**Nonlinear decoders (exploratory, LODO).** Zero-shot / +1 trial / +3 trials official-style R²: Ridge −0.009 / 0.114 / 0.160; MLP 0.161 / 0.230 / 0.298; Nystroem-RBF Ridge 0.166 / 0.126 / 0.177. MLP improved over Ridge on 12/13 targets zero-shot and 13/13 with calibration; Nystroem-Ridge had little room for calibration. Hyperparameters were selected on three held-in targets without nested CV; no hidden test.
 
 **Causal streaming EA (exploratory).** Full transductive EA helped only in the leave-one-date-out setting (all-eval R² 0.062 vs −0.009 raw; leave-one-session-out 0.090 vs 0.108 raw). A naive causal running-covariance EA performed much worse than raw and full EA. Blending the target running covariance with pooled source covariance, C = (1−λ)C_target + λC_source, stabilized the estimate; at λ=0.75, post-500-bin R² was 0.146 (LOSO) and 0.127 (LODO), vs raw 0.114/−0.002 and full EA 0.094/0.066. λ=0.75 and 0.9 were indistinguishable; λ=1.0 dropped to 0.142/0.116. This is exploratory, with 500-bin burn-in and λ selected on the same held-in targets.
 

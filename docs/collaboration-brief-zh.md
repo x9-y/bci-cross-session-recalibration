@@ -6,11 +6,12 @@
 
 ## 我们已有的基础
 
-- 可复现的头皮 EEG 跨 session 基准（四个公开数据集）：
+- 可复现的头皮 EEG 跨 session 基准（五个公开数据集）：
   - **RA-TS**（Riemannian alignment + tangent space）把 BCI IV 2a 的跨 session 准确率从 60.6% 提到 70.4%，BNCI2015-001 从 75.6% 提到 81.6%，BCI IV 2b 从 62.6% 提到 65.8%；
   - 加入 **10% 目标 session 标签**后，RA-TS 分别进一步提升到 75.2%、83.4%、68.9%；
   - 第四个数据集 Zhou2016（4 人、3 类、3 sessions）复现了相同方向：RA-TS 67.2% → 79.3%，RA-TS + 10% 标签 82.0%；
-  - 标签效率扫描显示：四个数据集上**只用 5% 目标标签即可达到 10% 的效果**；
+  - 第五个数据集 Kaya2018（5 名可跨 session 被试，1 s trial）也复现了方向：baseline 43.2%、RA-TS 49.9%、RA-TS + 10% 标签 58.9%；
+  - 标签效率扫描显示：原始四个数据集上**只用 5% 目标标签即可达到 10% 的效果**；Kaya2018 仅在 10% 标签预算下评测；
   - 本仓库包含可安装的流水线、测试和示例结果。
 - FALCON H1 探索性分析（T5，Utah 阵列）：
   - 在官方风格 metric（完整 eval_mask、variance-weighted R²）下，EA 显著缓解跨日负迁移（raw R² −1.71 → EA −0.60）；
@@ -20,7 +21,7 @@
   - 官方 FALCON local minival baseline：**Held In R² = 0.1937 ± 0.0405**（官方 sklearn sample decoder）。
   - 这些是 held-in 跨日结果；更严格的 held-out-calib 跨文件测试没有显示校准收益，仍需外部/隐藏测试验证。
 - 一个重要的负结果：无标签输出分布对齐有帮助，但会被有标签逐维仿射吸收；朴素伪标签在 EEG 上无效。
-- 工作稿性质的英文技术报告：`docs/technical-report-draft.md`，未同行评审，作为合作讨论的基础。
+- 正式论文草稿：`docs/manuscript.md`（未同行评审），可作为合作讨论的基础。
 
 ## 拟合作研究
 

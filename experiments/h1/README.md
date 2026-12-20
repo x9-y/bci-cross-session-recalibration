@@ -56,6 +56,9 @@ pip install -r experiments/h1/requirements-h1.txt
 | `h1_official_metric_unit_dropout.py` | Test-time unit-dropout robustness (0–50% of units) for output calibration. |
 | `h1_official_metric_causal_ea_burnin.py` | Causal EA burn-in (250/500/1000) and full-eval hybrid validation. |
 | `h1_official_metric_label_free.py` | Label-free output alignment under the official-style metric. |
+| `h1_electrode_drift_extended.py` | Shared unit loss (retrained source) and per-unit gain-drift robustness. |
+| `h1_meta_calibration.py` | Label-free meta-calibration from prediction-shift features, with global affine prior and target-label baselines. |
+| `h1_nonlinear_decoder.py` | Exploratory Ridge vs MLP and Nystroem-Ridge nonlinear decoders under LODO transfer, with output calibration. |
 | `official_eval/minival_custom_decoder.py` | Minimal custom `BCIDecoder` adapter for the official local minival evaluator; see `official_eval/README.md`. |
 
 Run from the repository root:
@@ -81,6 +84,9 @@ python experiments/h1/h1_official_metric_causal_ea_variants.py
 python experiments/h1/h1_official_metric_unit_dropout.py
 python experiments/h1/h1_official_metric_causal_ea_burnin.py
 python experiments/h1/h1_official_metric_label_free.py
+python experiments/h1/h1_electrode_drift_extended.py
+python experiments/h1/h1_meta_calibration.py
+python experiments/h1/h1_nonlinear_decoder.py
 ```
 
 Outputs go to `experiments/h1/results/` by default.

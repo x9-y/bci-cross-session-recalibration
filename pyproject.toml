@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bci-cross-session-recalibration"
-version = "0.2.1"
+version = "0.2.2"
 description = "Cross-session drift benchmark and calibration pipeline for EEG motor-imagery BCIs"
 readme = "README.md"
 requires-python = ">=3.10"
