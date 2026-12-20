@@ -15,6 +15,7 @@ Intracortical BCI decoders degrade across days: neural activity, electrode yield
 - Exploratory FALCON H1 analyses (T5, Utah arrays):
   - Under the official-style metric (full eval_mask, variance-weighted R²), EA reduced severe cross-day negative transfer (raw −1.71 → EA −0.60 R²).
   - A simple **per-dimension output affine calibration** with 1/2/3/5 target trials gave raw R² +0.023/+0.051/+0.061/+0.067 and EA +0.017/+0.040/+0.050/+0.055; all 468/468 pair-seed cases improved at each budget. Most of the gain was obtained by three trials.
+  - With multi-session source decoders the gains persisted: leave-one-date-out baseline R² −0.011 improved to +0.114/+0.167 with 1/5 target trials; leave-one-session-out 0.106 improved to 0.128/0.186.
   - With a one-trial budget, selecting the trial with maximum predicted variance gave R² 0.026 versus 0.018 for a random trial (oracle 0.048); trial selection helped only modestly.
   - The official FALCON local minival baseline was **Held In R² = 0.1937 ± 0.0405** (official sklearn sample decoder).
   - These are held-in cross-day results; a stricter held-out-calib cross-file test did not show a calibration gain, so external/hidden validation is still required.

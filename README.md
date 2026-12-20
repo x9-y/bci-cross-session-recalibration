@@ -13,6 +13,9 @@ A compact, reproducible benchmark for **cross-session drift in EEG motor-imagery
   - CLI, CSV/JSON outputs and a summary plot.
 - `experiments/h1/`: FALCON H1 analysis scripts (data not included; data-use agreement applies), including an official local minival custom-decoder adapter under `official_eval/`.
 - `experiments/eeg_label_efficiency.py` and `results/eeg_label_efficiency/`: target-label efficiency sweep for RA-TS on the four EEG datasets.
+- `experiments/eeg_preprocessing_sensitivity.py` and `results/eeg_preprocessing_sensitivity/`: band-pass and epoch-window sensitivity for the four-dataset benchmark.
+- `experiments/statistical_robustness.py` and `results/statistical_robustness/`: paired tests, Holm correction, bootstrap CIs, and effect sizes.
+- `experiments/eeg_csp_component_sensitivity.py` and `results/eeg_csp_component_sensitivity/`: CSP component-count sensitivity (4/8/12; BCI IV 2b clamped to 3 channels).
 - `experiments/eeg_drift_vs_gain.py` and `results/eeg_drift_vs_gain/`: exploratory participant-level analysis of cross-session drift versus calibration benefit.
 - `submission/h1_fewshot/`: streaming `BCIDecoder` with per-session output calibration, fitting/validation scripts, and a Dockerfile for FALCON EvalAI submission (binary assets not included).
 - `results/`: per-subject runs for all four datasets, including full example runs on BCI IV 2b (9 subjects) and Zhou2016 (4 subjects).
@@ -70,7 +73,7 @@ A target-label efficiency sweep showed that **5% target-session labels matched 1
 
 The project also contains exploratory analyses on FALCON H1 (intracortical Utah arrays) and a 20-year BrainGate summary:
 
-- FALCON H1 (draft; T5, 176 units, 7-D velocity): under the official-style metric (full eval_mask, variance-weighted R²), raw cross-day R² is −1.71 and EA reduces this to −0.60. Across all 13 held-in sessions (156 ordered cross-day pairs), per-dimension output affine calibration with 1/2/3/5 target trials raises raw from about −1.56 to +0.023/+0.051/+0.061/+0.067 and EA from −0.58 to +0.017/+0.040/+0.050/+0.055 (all 468/468 cases improved at every budget). With a one-trial budget, maximum predicted variance gave R² 0.026 versus 0.018 for a random trial (oracle 0.048). A stricter held-out-calib cross-file test did not show a gain, so the hidden test remains decisive.
+- FALCON H1 (draft; T5, 176 units, 7-D velocity): under the official-style metric (full eval_mask, variance-weighted R²), raw cross-day R² is −1.71 and EA reduces this to −0.60. Across all 13 held-in sessions (156 ordered cross-day pairs), per-dimension output affine calibration with 1/2/3/5 target trials raises raw from about −1.56 to +0.023/+0.051/+0.061/+0.067 and EA from −0.58 to +0.017/+0.040/+0.050/+0.055 (all 468/468 cases improved at every budget). Multi-session source decoders show the same direction: leave-one-session-out 0.106 → 0.128/0.186 and leave-one-date-out −0.011 → 0.114/0.167 with 1/5 trials. With a one-trial budget, maximum predicted variance gave R² 0.026 versus 0.018 for a random trial (oracle 0.048). A stricter held-out-calib cross-file test did not show a gain, so the hidden test remains decisive.
 - Official FALCON local minival baseline (official sklearn sample decoder): **Held In R² Mean = 0.1937 ± 0.0405**.
 - Official hidden held-out test data are not available locally; the FALCON H1 data are subject to a Data Use Agreement and are not redistributed here.
 
@@ -106,7 +109,7 @@ For now, cite this repository as:
   title  = {BCI Cross-Session Recalibration},
   year   = {2026},
   note   = {Research prototype and benchmark},
-  version = {0.2.0}
+  version = {0.2.1}
 }
 ```
 

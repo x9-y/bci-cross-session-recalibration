@@ -48,6 +48,14 @@ pip install -r experiments/h1/requirements-h1.txt
 | `h1_official_metric_fewshot_all.py` | Same official-metric calibration analysis on all 13 held-in sessions (156 ordered cross-day pairs, 3 seeds). |
 | `h1_official_metric_trial_selection.py` | One-trial selection heuristics under the official-style metric (13 sessions, 140 cross-day pairs). |
 | `h1_official_metric_fewshot_budget.py` | Official-metric calibration budget curve for 1/2/3/5 target trials (13 sessions, 156 pairs, 3 seeds). |
+| `h1_official_metric_multisession.py` | Multi-session source calibration (leave-one-session-out and leave-one-date-out; 13 targets, 1/2/3/5 target trials, 3 seeds). |
+| `h1_official_metric_online.py` | Sequential online calibration with cumulative target trials and multi-session source decoders. |
+| `h1_official_metric_multisession_ea.py` | Full transductive EA feasibility check with multi-session source decoders. |
+| `h1_official_metric_causal_ea.py` | Exploratory causal streaming EA (running target covariance) vs raw/full EA; negative result. |
+| `h1_official_metric_causal_ea_variants.py` | Stabilized causal EA variants with source-covariance priors; λ-grid and diagonal/shrinkage/Ledoit-Wolf comparisons. |
+| `h1_official_metric_unit_dropout.py` | Test-time unit-dropout robustness (0–50% of units) for output calibration. |
+| `h1_official_metric_causal_ea_burnin.py` | Causal EA burn-in (250/500/1000) and full-eval hybrid validation. |
+| `h1_official_metric_label_free.py` | Label-free output alignment under the official-style metric. |
 | `official_eval/minival_custom_decoder.py` | Minimal custom `BCIDecoder` adapter for the official local minival evaluator; see `official_eval/README.md`. |
 
 Run from the repository root:
@@ -65,6 +73,14 @@ python experiments/h1/h1_official_metric_fewshot.py
 python experiments/h1/h1_official_metric_fewshot_all.py
 python experiments/h1/h1_official_metric_trial_selection.py
 python experiments/h1/h1_official_metric_fewshot_budget.py
+python experiments/h1/h1_official_metric_multisession.py
+python experiments/h1/h1_official_metric_online.py
+python experiments/h1/h1_official_metric_multisession_ea.py
+python experiments/h1/h1_official_metric_causal_ea.py
+python experiments/h1/h1_official_metric_causal_ea_variants.py
+python experiments/h1/h1_official_metric_unit_dropout.py
+python experiments/h1/h1_official_metric_causal_ea_burnin.py
+python experiments/h1/h1_official_metric_label_free.py
 ```
 
 Outputs go to `experiments/h1/results/` by default.

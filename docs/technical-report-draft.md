@@ -1,7 +1,7 @@
 # Label-Efficient Cross-Session Recalibration for Brain–Computer Interfaces: Riemannian Alignment and Output-Layer Calibration
 
 **Working draft — not peer reviewed**  
-**Version:** 0.2.0 · 2026-12-19
+**Version:** 0.2.1 · 2026-12-20
 
 **Authors:** [To be completed]  
 **Affiliations:** [To be completed]  
@@ -15,7 +15,7 @@
 
 **Methods.** On four public EEG datasets (BCI IV 2a, BNCI2015-001, BCI IV 2b, Zhou2016) we compared CSP+LDA with Euclidean alignment (EA), Riemannian alignment + tangent space (RA-TS), CORAL, and a 10% target-session labelled calibration. On FALCON H1 intracortical data (T5, Utah arrays, 7-D velocity) we evaluated EA, per-dimension output affine calibration, label-free output distribution alignment, and calibration-trial selection. We also ran the official FALCON sklearn baseline on local minival.
 
-**Results.** On EEG, RA-TS improved cross-session accuracy from 60.6% to 70.4% on BCI IV 2a, from 75.6% to 81.6% on BNCI2015-001, from 62.6% to 65.8% on BCI IV 2b, and from 67.2% to 79.3% on the fourth dataset Zhou2016. Adding 10% target-session labels further improved RA-TS to 75.2%, 83.4%, 68.9%, and 82.0%, respectively; a label-efficiency sweep showed that 5% target labels matched 10% on all four datasets. On H1, under the official-style metric (full eval_mask, variance-weighted R²), raw cross-day decoding was severely negative (−1.71); EA reduced this to −0.60. Across all 13 held-in sessions (156 ordered cross-day pairs), 1/2/3/5 target trials raised raw R² from about −1.56 to +0.023/+0.051/+0.061/+0.067 (all 468/468 cases improved at each budget). However, a stricter held-out-calib cross-file test did not show a gain, so hidden-test validation remains necessary. The official local minival baseline reached a Held In R² of 0.1937 ± 0.0405.
+**Results.** On EEG, RA-TS improved cross-session accuracy from 60.6% to 70.4% on BCI IV 2a, from 75.6% to 81.6% on BNCI2015-001, from 62.6% to 65.8% on BCI IV 2b, and from 67.2% to 79.3% on the fourth dataset Zhou2016. Adding 10% target-session labels further improved RA-TS to 75.2%, 83.4%, 68.9%, and 82.0%, respectively; a label-efficiency sweep showed that 5% target labels matched 10% on all four datasets, and positive RA-TS/calibration gains persisted under alternative band-pass and epoch-window settings; CSP component count affected only the CSP comparison baseline. On H1, under the official-style metric (full eval_mask, variance-weighted R²), raw cross-day decoding was severely negative (−1.71); EA reduced this to −0.60. Across all 13 held-in sessions (156 ordered cross-day pairs), 1/2/3/5 target trials raised raw R² from about −1.56 to +0.023/+0.051/+0.061/+0.067 (all 468/468 cases improved at each budget). With multi-session source decoders the gains persisted: leave-one-date-out baseline R² −0.011 improved to +0.114 with one target trial and +0.167 with five trials, and leave-one-session-out baseline 0.106 improved to 0.128 and 0.186. Calibration remained beneficial when up to 50% of units were removed at test time. An exploratory causal streaming EA variant reached 0.146/0.127 R² after a 500-bin burn-in (0.138/0.116 on the full eval_mask with raw warm-up), versus 0.114/−0.002 for raw. However, a stricter held-out-calib cross-file test did not show a gain, so hidden-test validation remains necessary. The official local minival baseline reached a Held In R² of 0.1937 ± 0.0405.
 
 **Conclusions.** Alignment is effective without labels, but a small amount of target labelled data used at the output layer is a particularly efficient improvement. Label-free output alignment is subsumed by supervised diagonal affine calibration. Longer-term and clinically meaningful progress will require external longitudinal data, task-level target inference, and hardware stabilization beyond software calibration alone.
 
@@ -190,6 +190,63 @@ All 468/468 (pair × seed) calibration cases improved for both raw and EA at eve
 | Raw | 0.018 | 0.024 | **0.026** | 0.048 |
 | EA | 0.012 | **0.018** | 0.017 | 0.038 |
 
+**Multi-session source decoders.** The official FALCON baseline is trained on all held-in sessions, so we repeated the official-style calibration test using multi-session source decoders (Table 6, Figure 5). For each held-in target session, we trained Ridge on either all other 12 sessions (**leave-one-session-out**) or all sessions from other recording dates (**leave-one-date-out**); we then calibrated on 1/2/3/5 target trials (3 seeds, 39 target × seed cases per budget) and evaluated on the remaining target `eval_mask` bins.
+
+**Table 6. FALCON H1 multi-session source calibration (13 held-in targets; official-style variance-weighted R²).**
+
+| Source protocol | Zero-shot | +1 target trial | +2 target trials | +3 target trials | +5 target trials |
+|---|---:|---:|---:|---:|---:|
+| Leave-one-session-out | 0.106 | 0.128 | 0.162 | 0.177 | **0.186** |
+| Leave-one-date-out | −0.011 | 0.114 | 0.145 | 0.160 | **0.167** |
+
+Calibration improved 27/39, 36/39, 38/39, and 39/39 target × seed cases for leave-one-session-out at 1/2/3/5 trials, and 39/39 at every budget for leave-one-date-out. Target-level paired tests (n = 13) were significant for every budget (leave-one-session-out p = 0.045, 1.1 × 10⁻⁵, 1.1 × 10⁻⁷, 1.6 × 10⁻⁶; leave-one-date-out all p < 1.4 × 10⁻⁸). The multi-session baseline is much stronger than the single-session source baseline, yet 1–3 target trials still add consistent gains. The harder leave-one-date-out condition—where no same-day session is available—shows the largest benefit.
+
+![Figure 5. FALCON H1 multi-session source calibration under the official-style metric.](figures/h1_multisession_calibration.png)
+
+**Sequential online calibration.** We next simulated a deployment-like sequence in which target trials arrive one by one in random order (5 permutations per target) and the affine calibration is refitted after each newly labelled trial. Table 7 and Figure 6 show the resulting online curves with multi-session source decoders. For leave-one-session-out, mean R² increased from 0.131 after one trial to 0.168 after two and 0.186 after five; for leave-one-date-out it increased from 0.116 to 0.150 and 0.167. Target-level paired tests (n = 13) were significant at every step (leave-one-session-out p = 0.014, 9.0 × 10⁻⁷, 8.8 × 10⁻⁷, 4.9 × 10⁻⁸; leave-one-date-out all p < 3.9 × 10⁻⁹). Most of the online gain was again obtained by two to three trials, and sequential trial accumulation did not degrade performance on average.
+
+**Table 7. Sequential online calibration with multi-session source decoders (mean official-style R²; 13 targets × 5 permutations).**
+
+| Source protocol | +1 trial | +2 trials | +3 trials | +5 trials |
+|---|---:|---:|---:|---:|
+| Leave-one-session-out | 0.131 | 0.168 | 0.175 | **0.186** |
+| Leave-one-date-out | 0.116 | 0.150 | 0.157 | **0.167** |
+
+![Figure 6. Sequential online calibration with multi-session source decoders.](figures/h1_online_calibration.png)
+
+**Causal streaming EA (exploratory).** Full EA uses all target bins, so it is transductive. A naive causal version that estimated target whitening from a burn-in block and then updated the running covariance in 100-bin blocks performed far worse than raw and full EA on the common post-burn-in `eval_mask` subset (Table 8), likely because 176-dimensional covariance estimates from 250–500 bins are very noisy. We therefore tested a stabilized variant that blends the target running covariance with a pooled raw source covariance:
+
+```
+C_aug = (1 − λ) C_target + λ C_source
+```
+
+with λ=0.75 the best compromise. On the same post-500-bin subset, this causal variant reached R² = 0.146 (leave-one-session-out) and 0.127 (leave-one-date-out), exceeding raw (0.114/−0.002) and full transductive EA (0.094/0.066); target-level paired tests vs raw were p = 4.0×10⁻⁶ and 4.4×10⁻¹⁰, and vs full EA p = 7.4×10⁻⁹ and 2.0×10⁻⁹. λ=0.75 and 0.9 were statistically indistinguishable; λ=1.0 (source covariance only, no target covariance) dropped to 0.142/0.116, indicating that both the source prior and some target covariance adaptation contribute. This is an exploratory result with a 500-bin burn-in and λ selected on the same 13 held-in targets; external validation is still required.
+
+**Table 8. Causal streaming EA exploratory comparison (R² on the common post-500-bin eval_mask subset; 13 targets).**
+
+| Source protocol | Raw | Full EA | Naive causal EA | Source-prior λ=0.5 | Source-prior λ=0.75 | Source-prior λ=0.9 |
+|---|---:|---:|---:|---:|---:|---:|
+| Leave-one-session-out | 0.114 | 0.094 | −0.277 | 0.130 | **0.146** | 0.147 |
+| Leave-one-date-out | −0.002 | 0.066 | −0.309 | 0.110 | **0.127** | 0.126 |
+
+**Burn-in and full-eval validation.** With the source-prior λ=0.75 variant, post-burn-in R² was stable across burn-ins of 250/500/1000 bins: 0.145/0.146/0.152 for leave-one-session-out and 0.125/0.127/0.132 for leave-one-date-out. To cover the warm-up period, we used the raw model's predictions for the first B bins and switched to causal EA afterwards; this hybrid gave full eval_mask R² = 0.138/0.139/0.138 (LOSO) and 0.116/0.114/0.108 (LODO) at B=250/500/1000, compared with raw full-eval 0.108/−0.009 and full transductive EA 0.090/0.062. The source-prior causal variant therefore remains stronger on the full eval_mask with raw warm-up, but these results are exploratory and tuned on the same 13 targets.
+
+**Label-free output alignment under the official metric.** With multi-session source decoders, matching target prediction mean/std to source-prediction mean/std changed official R² from 0.108 to 0.067 (LOSO; 0/39 target cases improved) and from −0.009 to +0.028 (LODO; 39/39 improved). Matching to source true velocity statistics was much worse (−0.658/−0.718). After one supervised calibration trial, label-free alignment plus calibration gave numerically identical results to raw plus calibration (0.128 LOSO, 0.114 LODO), confirming that affine output alignment is absorbed by supervised diagonal calibration. Label-free alignment is therefore not a free improvement: it helps when the zero-shot baseline is severely mis-scaled (LODO) but can hurt a stronger baseline (LOSO).
+
+**Robustness to missing units.** We simulated test-time loss of recorded units by replacing a fraction p of target-session features with the source training mean, which becomes a neutral zero after source standardization; source decoders were still trained on all units. For p=0, 10, 20, 30, and 50%, we tested five random dropout masks (for p>0), three target-label seeds, and 1 or 3 target trials (Table 9, Figure 7). At 50% dropout, leave-one-session-out zero-shot R² fell from 0.106 to 0.012 and leave-one-date-out from −0.011 to −0.044, while 3-trial calibration still reached 0.086 and 0.077. Calibration gains remained positive at every dropout level: at 3 trials, gains were 6.3–7.9 percentage points for leave-one-session-out and 12.1–17.3 points for leave-one-date-out. Target-level paired tests were significant for every non-zero dropout level at 3 trials; at 1 trial, leave-one-session-out at 30% dropout was the only non-significant case (p=0.066).
+
+**Table 9. H1 robustness to missing units (test-time unit dropout; mean official-style R²; 13 targets).**
+
+| Target units dropped | LOSO zero-shot | LOSO +1 | LOSO +3 | LODO zero-shot | LODO +1 | LODO +3 |
+|---|---:|---:|---:|---:|---:|---:|
+| 0% | 0.106 | 0.128 | 0.176 | −0.011 | 0.114 | 0.158 |
+| 10% | 0.088 | 0.114 | 0.165 | −0.014 | 0.101 | 0.147 |
+| 20% | 0.087 | 0.102 | 0.151 | 0.005 | 0.089 | 0.135 |
+| 30% | 0.077 | 0.094 | 0.139 | 0.005 | 0.084 | 0.126 |
+| 50% | 0.012 | 0.046 | 0.086 | −0.041 | 0.039 | 0.077 |
+
+![Figure 7. H1 output calibration robustness to test-time unit dropout.](figures/h1_unit_dropout.png)
+
 As a held-out proxy, we also ran cross-file output calibration on the 14 held-out-calib sessions: for each date with two files, calibrate on one file and test on the other, both directions (14 folds). With the official-style variance-weighted R² on the full `eval_mask`, mean R² was 0.104 (base) and 0.102 (calibrated), i.e. no average improvement. In-sample calibration on the same held-out files raised the official held-out proxy from 0.1045 to 0.1151, but that is not a held-out validation. Earlier analyses that excluded still bins and averaged per-dimension R² gave a different, more positive picture; those metrics are not the official FALCON metric. More conservative variants (per-file intercept 0.1046, global affine 0.1053, global intercept 0.1048, 50% shrinkage 0.1056) differed only negligibly from base 0.1040. The benefit of output calibration under the official metric therefore remains an open question for the hidden test, and we stopped further calibration tuning.
 
 ### 5.3 Official local FALCON baseline
@@ -212,9 +269,37 @@ Across 34 participants from the four EEG datasets, we examined whether participa
 
 ![Figure 4. Participant-level cross-session drift versus calibration benefit across four EEG datasets.](figures/eeg_drift_vs_calibration_gain.png)
 
+### 5.5 EEG preprocessing sensitivity
+
+We repeated the four-dataset evaluation under alternative band-pass and epoch windows: 4–40 Hz, 0.2–2.8 s, and their combination, compared with the default 8–30 Hz and 0.5–3.5 s (Table 10). Absolute accuracies decreased under the wider band and shorter window, but the method ordering was unchanged: RA-TS improved over baseline and 10% target labels improved over RA-TS in all 16 configuration × dataset combinations. RA-TS gains ranged from 2.6 to 14.0 percentage points and calibration gains from 1.4 to 4.9 points.
+
+**Table 10. EEG preprocessing sensitivity: RA-TS gain over baseline / calibration gain over RA-TS (percentage points).**
+
+| Configuration | BCI IV 2a | BNCI2015-001 | BCI IV 2b | Zhou2016 |
+|---|---:|---:|---:|---:|
+| 8–30 Hz, 0.5–3.5 s (default) | 9.8 / 4.9 | 6.0 / 1.8 | 3.2 / 3.2 | 12.2 / 2.6 |
+| 4–40 Hz, 0.5–3.5 s | 10.4 / 4.0 | 6.1 / 2.5 | 3.4 / 3.3 | 13.9 / 3.6 |
+| 8–30 Hz, 0.2–2.8 s | 10.6 / 2.4 | 5.0 / 1.4 | 2.6 / 2.1 | 14.0 / 1.9 |
+| 4–40 Hz, 0.2–2.8 s | 10.2 / 4.2 | 6.1 / 2.8 | 3.1 / 2.1 | 13.4 / 4.2 |
+
+**CSP component count.** We also varied the number of CSP components (4, 8, 12) for the CSP+LDA baseline and CSP+10%-label calibration. CSP performance generally improved with more components on BCI IV 2a (baseline 58.1/60.6/60.5%; calibrated 63.0/69.7/71.1% for 4/8/12), BNCI2015-001 (72.0/75.6/76.4%; 74.3/80.1/81.7%), and Zhou2016 (66.6/67.2/68.5%; 70.3/79.9/78.5%; CSP calibration peaked at 8). BCI IV 2b has only 3 EEG channels, so all requested component counts were clamped to 3 and results were identical. RA-TS does not use CSP components, so this sensitivity affects only the CSP comparison baseline.
+
+### 5.6 Statistical robustness
+
+We complemented the main analyses with paired tests on subject/target-level means, Holm–Bonferroni correction within pre-defined families, 10,000-resample paired bootstrap 95% confidence intervals, and paired Cohen's d_z (Table 11). For the 8 EEG core comparisons (baseline→RA-TS and same-test RA-TS→+10% labels across four datasets), all Holm-adjusted p-values were ≤0.0395, all bootstrap CIs excluded zero, and |d_z| ranged from 0.96 to 2.82. The 5% vs 10% label-efficiency tests were not statistically distinguishable (all p_holm = 1.0; bootstrap CIs spanned zero from −1.83 to +2.07 pp); this is evidence of no detected difference in this small sample, not proof of equivalence. All 8 multi-session H1 calibration tests and all 8 online H1 tests remained significant after Holm correction (maximum p_holm = 0.045 and 0.014, respectively; all CIs excluded zero).
+
+**Table 11. Statistical robustness summary.**
+
+| Family (number of tests) | max Holm-adjusted p | Bootstrap 95% CI range (pp) | Cohen's d_z range | CIs crossing zero |
+|---|---:|---:|---:|---:|
+| EEG core (8) | 0.0395 | 0.67 to 17.12 | 0.96 to 2.82 | 0/8 |
+| EEG label efficiency, 5% vs 10% (4) | 1.00 | −1.83 to 2.07 | −0.09 to 0.20 | 4/4 |
+| H1 multi-session calibration (8) | 0.0447 | 0.45 to 19.77 | 0.62 to 4.55 | 0/8 |
+| H1 online calibration (8) | 0.0140 | 0.79 to 19.08 | 0.80 to 6.45 | 0/8 |
+
 ## 6. Discussion
 
-**Alignment helps, but output calibration is more label-efficient.** In EEG, RA-TS was the strongest label-free method and 10% target labels added a further gain. In H1, EA reduced severe negative transfer, but even after EA R² remained negative on average. A simple diagonal affine calibration on 1–5 target trials produced the largest and most consistent improvement per label, with most of the gain by three trials. This suggests that cross-session degradation has at least two components: changes in feature distributions (addressed by alignment) and systematic shifts in the decoder's output scale/offset (addressed by output calibration). The former can be attacked without target labels; the latter benefits substantially from even a few labelled trials.
+**Alignment helps, but output calibration is more label-efficient.** In EEG, RA-TS was the strongest label-free method and 10% target labels added a further gain. In H1, EA reduced severe negative transfer, but even after EA R² remained negative on average. A simple diagonal affine calibration on 1–5 target trials produced the largest and most consistent improvement per label, with most of the gain by three trials. Calibration gains persisted when the source decoder was trained on other held-in sessions or other dates, indicating that the effect is not an artifact of single-session source training. This suggests that cross-session degradation has at least two components: changes in feature distributions (addressed by alignment) and systematic shifts in the decoder's output scale/offset (addressed by output calibration). The former can be attacked without target labels; the latter benefits substantially from even a few labelled trials.
 
 **Simple baselines matter.** Label-free output alignment is effectively a diagonal affine map; when target labels are available, supervised diagonal affine calibration subsumes it. This is a useful negative result for method stacking: the benefit is not additive. Similarly, full 7×7 output calibration overfit in small samples; low-parameter calibration was more robust.
 
@@ -233,11 +318,13 @@ Across 34 participants from the four EEG datasets, we examined whether participa
 - The local held-out-calibration sessions have only 3 trials, making local split evaluation unreliable and full-session proxy results exploratory.
 - The official local minival baseline was run in an offline environment with a minimal numpy compatibility layer for a few torch utilities; it is not a leaderboard submission.
 - H1 analyses use linear decoders. Nonlinear decoders, task-level target inference, and online closed-loop adaptation remain future work.
+- The causal streaming EA result is exploratory: it uses a 500-bin burn-in, and λ was selected on the same 13 held-in targets; it needs external validation.
+- The unit-dropout experiment simulates missing units by replacing target features with the source mean; real electrode loss may differ in its spatial and temporal structure.
 - The data are from a small number of participants and do not support general claims beyond the evaluated decoding metrics.
 
 ## 8. Conclusion
 
-Across scalp EEG and preliminary intracortical analyses, cross-session drift is substantial and cannot be removed by a single unsupervised alignment step. A practical, label-efficient package is: (i) an alignment method such as RA-TS or EA, and (ii) a low-parameter output affine calibration when a small number of target labels are available. On scalp EEG, 5% target labels matched 10% across all four datasets. On FALCON H1, one to five target trials produced a large improvement in cross-day decoding under the official-style metric, with most of the gain already obtained by three trials; however, absolute performance remains limited and the official hidden test remains the relevant benchmark. Progress toward reliable long-term BCI use will require external longitudinal validation, task-level adaptation, and hardware improvements — not only more public-data tuning.
+Across scalp EEG and preliminary intracortical analyses, cross-session drift is substantial and cannot be removed by a single unsupervised alignment step. A practical, label-efficient package is: (i) an alignment method such as RA-TS or EA, and (ii) a low-parameter output affine calibration when a small number of target labels are available. On scalp EEG, 5% target labels matched 10% across all four datasets. On FALCON H1, one to five target trials produced a large improvement in cross-day decoding under the official-style metric, with most of the gain already obtained by three trials; these gains persisted with multi-session source decoders. However, absolute performance remains limited and the official hidden test remains the relevant benchmark. Progress toward reliable long-term BCI use will require external longitudinal validation, task-level adaptation, and hardware improvements — not only more public-data tuning.
 
 ---
 

@@ -1,0 +1,114 @@
+{
+  "configs": {
+    "default_8-30_0.5-3.5": {
+      "BNCI2014_001": {
+        "n_subjects": 9,
+        "baseline_mean": 0.60570987654321,
+        "ra_ts_mean": 0.7037037037037036,
+        "ra_ts_cal_10pct_mean": 0.7522349936143039
+      },
+      "BNCI2015_001": {
+        "n_subjects": 12,
+        "baseline_mean": 0.7561111111111112,
+        "ra_ts_mean": 0.81625,
+        "ra_ts_cal_10pct_mean": 0.8337962962962963
+      },
+      "BNCI2014_004": {
+        "n_subjects": 9,
+        "baseline_mean": 0.6262235449735449,
+        "ra_ts_mean": 0.6577298280423282,
+        "ra_ts_cal_10pct_mean": 0.6894786155202821
+      },
+      "Zhou2016": {
+        "n_subjects": 4,
+        "baseline_mean": 0.6717476827586648,
+        "ra_ts_mean": 0.7933760001260649,
+        "ra_ts_cal_10pct_mean": 0.8198192239858907
+      }
+    },
+    "band_4-40": {
+      "BNCI2014_001": {
+        "n_subjects": 9,
+        "baseline_mean": 0.5773533950617284,
+        "ra_ts_mean": 0.681712962962963,
+        "ra_ts_cal_10pct_mean": 0.7215836526181353
+      },
+      "BNCI2015_001": {
+        "n_subjects": 12,
+        "baseline_mean": 0.717361111111111,
+        "ra_ts_mean": 0.7784722222222221,
+        "ra_ts_cal_10pct_mean": 0.8039351851851854
+      },
+      "BNCI2014_004": {
+        "n_subjects": 9,
+        "baseline_mean": 0.6117708333333334,
+        "ra_ts_mean": 0.6462169312169311,
+        "ra_ts_cal_10pct_mean": 0.6790178571428572
+      },
+      "Zhou2016": {
+        "n_subjects": 4,
+        "baseline_mean": 0.6113663342390819,
+        "ra_ts_mean": 0.7507132325636525,
+        "ra_ts_cal_10pct_mean": 0.7861634700176366
+      }
+    },
+    "window_0.2-2.8": {
+      "BNCI2014_001": {
+        "n_subjects": 9,
+        "baseline_mean": 0.5895061728395061,
+        "ra_ts_mean": 0.6954089506172839,
+        "ra_ts_cal_10pct_mean": 0.7196679438058748
+      },
+      "BNCI2015_001": {
+        "n_subjects": 12,
+        "baseline_mean": 0.7483333333333334,
+        "ra_ts_mean": 0.7986111111111112,
+        "ra_ts_cal_10pct_mean": 0.812962962962963
+      },
+      "BNCI2014_004": {
+        "n_subjects": 9,
+        "baseline_mean": 0.6150562169312169,
+        "ra_ts_mean": 0.6408416005291006,
+        "ra_ts_cal_10pct_mean": 0.6621638007054673
+      },
+      "Zhou2016": {
+        "n_subjects": 4,
+        "baseline_mean": 0.6188811571384918,
+        "ra_ts_mean": 0.7590928935953107,
+        "ra_ts_cal_10pct_mean": 0.7775710978835979
+      }
+    },
+    "band_4-40_window_0.2-2.8": {
+      "BNCI2014_001": {
+        "n_subjects": 9,
+        "baseline_mean": 0.5688657407407407,
+        "ra_ts_mean": 0.6705246913580246,
+        "ra_ts_cal_10pct_mean": 0.7120051085568327
+      },
+      "BNCI2015_001": {
+        "n_subjects": 12,
+        "baseline_mean": 0.7076388888888889,
+        "ra_ts_mean": 0.7688194444444445,
+        "ra_ts_cal_10pct_mean": 0.7962962962962963
+      },
+      "BNCI2014_004": {
+        "n_subjects": 9,
+        "baseline_mean": 0.6040625,
+        "ra_ts_mean": 0.6352529761904762,
+        "ra_ts_cal_10pct_mean": 0.6561618165784834
+      },
+      "Zhou2016": {
+        "n_subjects": 4,
+        "baseline_mean": 0.586788948449973,
+        "ra_ts_mean": 0.7206573141148351,
+        "ra_ts_cal_10pct_mean": 0.7621169532627866
+      }
+    }
+  },
+  "datasets": [
+    "BNCI2014_001",
+    "BNCI2015_001",
+    "BNCI2014_004",
+    "Zhou2016"
+  ]
+}

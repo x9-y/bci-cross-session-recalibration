@@ -1,0 +1,89 @@
+{
+  "components": [
+    4,
+    8,
+    12
+  ],
+  "datasets": {
+    "BNCI2014_001": {
+      "4": {
+        "n_subjects": 9,
+        "effective_components": 4,
+        "baseline_mean": 0.5812114197530864,
+        "csp_cal_10pct_mean": 0.6302681992337165
+      },
+      "8": {
+        "n_subjects": 9,
+        "effective_components": 8,
+        "baseline_mean": 0.60570987654321,
+        "csp_cal_10pct_mean": 0.6966794380587484
+      },
+      "12": {
+        "n_subjects": 9,
+        "effective_components": 12,
+        "baseline_mean": 0.6045524691358025,
+        "csp_cal_10pct_mean": 0.710727969348659
+      }
+    },
+    "BNCI2015_001": {
+      "4": {
+        "n_subjects": 12,
+        "effective_components": 4,
+        "baseline_mean": 0.7202083333333335,
+        "csp_cal_10pct_mean": 0.7428240740740742
+      },
+      "8": {
+        "n_subjects": 12,
+        "effective_components": 8,
+        "baseline_mean": 0.7561111111111112,
+        "csp_cal_10pct_mean": 0.8013888888888889
+      },
+      "12": {
+        "n_subjects": 12,
+        "effective_components": 12,
+        "baseline_mean": 0.7636111111111111,
+        "csp_cal_10pct_mean": 0.8168981481481482
+      }
+    },
+    "BNCI2014_004": {
+      "4": {
+        "n_subjects": 9,
+        "effective_components": 3,
+        "baseline_mean": 0.6262235449735449,
+        "csp_cal_10pct_mean": 0.6755511463844797
+      },
+      "8": {
+        "n_subjects": 9,
+        "effective_components": 3,
+        "baseline_mean": 0.6262235449735449,
+        "csp_cal_10pct_mean": 0.6755511463844797
+      },
+      "12": {
+        "n_subjects": 9,
+        "effective_components": 3,
+        "baseline_mean": 0.6262235449735449,
+        "csp_cal_10pct_mean": 0.6755511463844797
+      }
+    },
+    "Zhou2016": {
+      "4": {
+        "n_subjects": 4,
+        "effective_components": 4,
+        "baseline_mean": 0.6656789803727043,
+        "csp_cal_10pct_mean": 0.7031470458553791
+      },
+      "8": {
+        "n_subjects": 4,
+        "effective_components": 8,
+        "baseline_mean": 0.6717476827586648,
+        "csp_cal_10pct_mean": 0.7989858906525572
+      },
+      "12": {
+        "n_subjects": 4,
+        "effective_components": 12,
+        "baseline_mean": 0.6854896090116286,
+        "csp_cal_10pct_mean": 0.785336750440917
+      }
+    }
+  }
+}

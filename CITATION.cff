@@ -4,9 +4,9 @@ message: "Research prototype and benchmark; update repository fields before publ
 type: software
 authors:
   - name: "BCI Cross-Session Recalibration Project"
-version: 0.2.0
+version: 0.2.1
 license: MIT
-date-released: "2026-12-19"
+date-released: "2026-12-20"
 abstract: >-
   A reproducible benchmark for cross-session drift in EEG motor-imagery BCIs,
   with Riemannian alignment, Euclidean alignment, CORAL, and optional

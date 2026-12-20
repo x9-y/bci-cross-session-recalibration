@@ -15,6 +15,7 @@
 - FALCON H1 探索性分析（T5，Utah 阵列）：
   - 在官方风格 metric（完整 eval_mask、variance-weighted R²）下，EA 显著缓解跨日负迁移（raw R² −1.71 → EA −0.60）；
   - **逐维输出仿射校准**用 1/2/3/5 个目标 trial 时，raw R² 为 +0.023/+0.051/+0.061/+0.067，EA 为 +0.017/+0.040/+0.050/+0.055；每个预算下 468/468 个 pair-seed 情况均改善，主要收益在前 3 个 trial；
+  - 多 session 源模型上收益仍存在：leave-one-date-out 基线 R² −0.011 → 1/5 个 trial 的 +0.114/+0.167；leave-one-session-out 0.106 → 0.128/0.186；
   - 只标 1 个 trial 时，按预测方差最大选择得到 R² 0.026（随机 0.018，oracle 0.048）；trial 选择只带来有限提升；
   - 官方 FALCON local minival baseline：**Held In R² = 0.1937 ± 0.0405**（官方 sklearn sample decoder）。
   - 这些是 held-in 跨日结果；更严格的 held-out-calib 跨文件测试没有显示校准收益，仍需外部/隐藏测试验证。

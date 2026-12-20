@@ -1,0 +1,71 @@
+{
+  "n_targets": 13,
+  "lambdas": 0.75,
+  "burn_ins": [
+    250,
+    500,
+    1000
+  ],
+  "conditions": {
+    "loso_burn250": {
+      "n": 13,
+      "raw_subset": 0.11500525273955785,
+      "full_ea_subset": 0.09578143006200895,
+      "causal_subset": 0.14498659166005942,
+      "raw_full": 0.10822138290565747,
+      "full_ea_full": 0.09020087291134846,
+      "causal_hybrid_full": 0.13805821652595812,
+      "mean_eval_after_burn": 9963.307692307691
+    },
+    "loso_burn500": {
+      "n": 13,
+      "raw_subset": 0.11403904998531708,
+      "full_ea_subset": 0.09375792072125808,
+      "causal_subset": 0.14629385333794814,
+      "raw_full": 0.10822138290565747,
+      "full_ea_full": 0.09020087291134846,
+      "causal_hybrid_full": 0.13914375752210617,
+      "mean_eval_after_burn": 9720.076923076924
+    },
+    "loso_burn1000": {
+      "n": 13,
+      "raw_subset": 0.11964099567670089,
+      "full_ea_subset": 0.09904862068264185,
+      "causal_subset": 0.15179206946721444,
+      "raw_full": 0.10822138290565747,
+      "full_ea_full": 0.09020087291134846,
+      "causal_hybrid_full": 0.1376153488571827,
+      "mean_eval_after_burn": 9225.0
+    },
+    "lodo_burn250": {
+      "n": 13,
+      "raw_subset": -0.0006588648359936017,
+      "full_ea_subset": 0.06826759732896356,
+      "causal_subset": 0.12459025933192326,
+      "raw_full": -0.008887001331179189,
+      "full_ea_full": 0.06237633287818181,
+      "causal_hybrid_full": 0.11566991416307595,
+      "mean_eval_after_burn": 9963.307692307691
+    },
+    "lodo_burn500": {
+      "n": 13,
+      "raw_subset": -0.0017545415410915245,
+      "full_ea_subset": 0.06596573439594372,
+      "causal_subset": 0.12653310367694268,
+      "raw_full": -0.008887001331179189,
+      "full_ea_full": 0.06237633287818181,
+      "causal_hybrid_full": 0.11390481975216132,
+      "mean_eval_after_burn": 9720.076923076924
+    },
+    "lodo_burn1000": {
+      "n": 13,
+      "raw_subset": 0.0036745648472928084,
+      "full_ea_subset": 0.07143850715480819,
+      "causal_subset": 0.1322297568504627,
+      "raw_full": -0.008887001331179189,
+      "full_ea_full": 0.06237633287818181,
+      "causal_hybrid_full": 0.10823864231889065,
+      "mean_eval_after_burn": 9225.0
+    }
+  }
+}

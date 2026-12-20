@@ -39,7 +39,26 @@ Using 5% target labels matched 10% on all four datasets (paired differences: 0.0
 
 ![Target-label efficiency curve](figures/eeg_label_efficiency.png)
 
-Caveats: simple classifiers, public data, single preprocessing choice, per-subject averages; Zhou2016 has only 4 participants; not a state-of-the-art comparison.
+**Preprocessing sensitivity.** RA-TS gain over baseline / calibration gain over RA-TS (percentage points) under alternative filters and epoch windows:
+
+| Configuration | BCI IV 2a | BNCI2015-001 | BCI IV 2b | Zhou2016 |
+|---|---:|---:|---:|---:|
+| 8–30 Hz, 0.5–3.5 s (default) | 9.8 / 4.9 | 6.0 / 1.8 | 3.2 / 3.2 | 12.2 / 2.6 |
+| 4–40 Hz, 0.5–3.5 s | 10.4 / 4.0 | 6.1 / 2.5 | 3.4 / 3.3 | 13.9 / 3.6 |
+| 8–30 Hz, 0.2–2.8 s | 10.6 / 2.4 | 5.0 / 1.4 | 2.6 / 2.1 | 14.0 / 1.9 |
+| 4–40 Hz, 0.2–2.8 s | 10.2 / 4.2 | 6.1 / 2.8 | 3.1 / 2.1 | 13.4 / 4.2 |
+
+All 16 configuration × dataset combinations remained positive. Absolute accuracy decreased under the wider band and shorter window, but the method ordering did not change.
+
+**CSP component count.** CSP+LDA baseline / CSP + 10% labels (%) for 4/8/12 components: BCI IV 2a 58.1/60.6/60.5 and 63.0/69.7/71.1; BNCI2015-001 72.0/75.6/76.4 and 74.3/80.1/81.7; Zhou2016 66.6/67.2/68.5 and 70.3/79.9/78.5. BCI IV 2b has only 3 EEG channels, so all counts clamp to 3. RA-TS is CSP-free and unchanged by this factor.
+
+**Statistical robustness.** Paired tests on subject/target-level means with Holm–Bonferroni correction, 10,000-resample bootstrap 95% CIs, and Cohen's d_z:
+
+- All 8 EEG core comparisons remained significant after Holm correction (max p_holm = 0.0395; all CIs excluded 0; |d_z| 0.96–2.82).
+- The 5% vs 10% label-efficiency tests were not statistically distinguishable (all p_holm = 1.0; CIs −1.83 to +2.07 pp), which is absence of evidence for a difference, not proof of equivalence.
+- All 8 multi-session H1 and all 8 online H1 calibration tests remained significant after Holm correction (max p_holm = 0.045 and 0.014; all CIs excluded 0).
+
+Caveats: simple classifiers, public data, per-subject averages; preprocessing sensitivity varied band-pass/window and CSP components separately rather than in a full factorial design; Zhou2016 has only 4 participants; not a state-of-the-art comparison.
 
 ### 1.1 Participant-level drift and calibration benefit (exploratory)
 
@@ -84,6 +103,25 @@ A per-dimension affine calibration (14 parameters: 7 scales + 7 intercepts) fitt
 | EA | +0.017 | +0.040 | +0.050 | **+0.055** |
 
 All 468/468 (pair × seed) calibration cases improved for both raw and EA at every budget. Most of the gain was obtained by 3 trials; 5 trials added only +0.006 (raw) and +0.005 (EA). This is held-in cross-day evidence under the official-style metric; the stricter held-out-calib cross-file test below did not show a gain, so hidden-test validation is still required.
+
+**Multi-session source decoders.** Because the official H1 baseline is trained on all held-in sessions, we repeated calibration with leave-one-session-out and leave-one-date-out source training (13 targets, 3 seeds; Table 6):
+
+| Source protocol | Zero-shot | +1 trial | +2 trials | +3 trials | +5 trials |
+|---|---:|---:|---:|---:|---:|
+| Leave-one-session-out | 0.106 | 0.128 | 0.162 | 0.177 | **0.186** |
+| Leave-one-date-out | −0.011 | 0.114 | 0.145 | 0.160 | **0.167** |
+
+All 39/39 target × seed cases improved for leave-one-date-out at every budget; leave-one-session-out improved 27/39, 36/39, 38/39, and 39/39 at 1/2/3/5 trials. Target-level paired tests (n = 13) were significant across budgets (leave-one-session-out p ≤ 0.045; leave-one-date-out all p < 1.4 × 10⁻⁸).
+
+**Test-time unit dropout.** Replacing 10–50% of target-session units with the source training mean reduced zero-shot R² but did not eliminate calibration gains. At 50% dropout, leave-one-session-out zero-shot R² fell from 0.106 to 0.012 and 3-trial calibration reached 0.086; leave-one-date-out fell from −0.011 to −0.044 and calibrated to 0.077. At 3 trials, gains were 6.3–7.9 pp (LOSO) and 12.1–17.3 pp (LODO) across dropout levels.
+
+**Sequential online calibration.** With target trials arriving in random order and the affine calibration refitted after each labelled trial (13 targets × 5 permutations, multi-session source), mean R² increased from 0.131/0.116 after 1 trial to 0.186/0.167 after 5 trials for leave-one-session-out/leave-one-date-out. Target-level paired tests were significant at each step; most gain was obtained by 2–3 trials.
+
+**Causal streaming EA (exploratory).** Full transductive EA helped only in the leave-one-date-out setting (all-eval R² 0.062 vs −0.009 raw; leave-one-session-out 0.090 vs 0.108 raw). A naive causal running-covariance EA performed much worse than raw and full EA. Blending the target running covariance with pooled source covariance, C = (1−λ)C_target + λC_source, stabilized the estimate; at λ=0.75, post-500-bin R² was 0.146 (LOSO) and 0.127 (LODO), vs raw 0.114/−0.002 and full EA 0.094/0.066. λ=0.75 and 0.9 were indistinguishable; λ=1.0 dropped to 0.142/0.116. This is exploratory, with 500-bin burn-in and λ selected on the same held-in targets.
+
+Burn-in validation at 250/500/1000 bins gave post-burn-in causal R² 0.145/0.146/0.152 (LOSO) and 0.125/0.127/0.132 (LODO). Using raw predictions during the warm-up and causal EA afterwards gave full-eval R² 0.138/0.139/0.138 (LOSO) and 0.116/0.114/0.108 (LODO), above raw full-eval 0.108/−0.009 and full EA 0.090/0.062.
+
+**Label-free output alignment (official metric).** With multi-session sources, matching target prediction mean/std to source-prediction mean/std changed R² from 0.108 to 0.067 (LOSO; 0/39 improved) and from −0.009 to +0.028 (LODO; 39/39 improved); matching to source true velocities was much worse (−0.658/−0.718). After one supervised calibration trial, alignment-plus-calibration was numerically identical to raw-plus-calibration. Label-free alignment is therefore not a free improvement.
 
 **Selecting one target trial under the official-style metric (all 140 cross-day pairs).** When only one calibration trial is affordable, selection heuristics were evaluated without target labels:
 

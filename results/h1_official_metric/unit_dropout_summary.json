@@ -1,0 +1,146 @@
+{
+  "n_targets": 13,
+  "n_units": 176,
+  "conditions": {
+    "loso_drop0pct_1trial": {
+      "n": 39,
+      "base_r2_mean": 0.10592637258844498,
+      "cal_r2_mean": 0.12787525202640904,
+      "gain_pp_mean": 2.1948879437964046,
+      "n_improved": 27
+    },
+    "loso_drop0pct_3trial": {
+      "n": 39,
+      "base_r2_mean": 0.10365442501810881,
+      "cal_r2_mean": 0.17648794419771044,
+      "gain_pp_mean": 7.28335191796016,
+      "n_improved": 38
+    },
+    "loso_drop10pct_1trial": {
+      "n": 195,
+      "base_r2_mean": 0.0882139786815223,
+      "cal_r2_mean": 0.11409238086823673,
+      "gain_pp_mean": 2.5878402186714426,
+      "n_improved": 135
+    },
+    "loso_drop10pct_3trial": {
+      "n": 195,
+      "base_r2_mean": 0.08582633721003405,
+      "cal_r2_mean": 0.16491420668195222,
+      "gain_pp_mean": 7.908786947191815,
+      "n_improved": 189
+    },
+    "loso_drop20pct_1trial": {
+      "n": 195,
+      "base_r2_mean": 0.08666001826476974,
+      "cal_r2_mean": 0.10152184746891657,
+      "gain_pp_mean": 1.486182920414683,
+      "n_improved": 125
+    },
+    "loso_drop20pct_3trial": {
+      "n": 195,
+      "base_r2_mean": 0.08554865664038329,
+      "cal_r2_mean": 0.15117866383775985,
+      "gain_pp_mean": 6.563000719737657,
+      "n_improved": 186
+    },
+    "loso_drop30pct_1trial": {
+      "n": 195,
+      "base_r2_mean": 0.07706850327861806,
+      "cal_r2_mean": 0.09406510784620162,
+      "gain_pp_mean": 1.6996604567583535,
+      "n_improved": 121
+    },
+    "loso_drop30pct_3trial": {
+      "n": 195,
+      "base_r2_mean": 0.07515284915436776,
+      "cal_r2_mean": 0.13863683374033076,
+      "gain_pp_mean": 6.348398458596299,
+      "n_improved": 189
+    },
+    "loso_drop50pct_1trial": {
+      "n": 195,
+      "base_r2_mean": 0.012311289084251397,
+      "cal_r2_mean": 0.045930098627459635,
+      "gain_pp_mean": 3.3618809543208243,
+      "n_improved": 146
+    },
+    "loso_drop50pct_3trial": {
+      "n": 195,
+      "base_r2_mean": 0.010323016033866084,
+      "cal_r2_mean": 0.0862334997102188,
+      "gain_pp_mean": 7.591048367635273,
+      "n_improved": 190
+    },
+    "lodo_drop0pct_1trial": {
+      "n": 39,
+      "base_r2_mean": -0.011176334502987372,
+      "cal_r2_mean": 0.11386294405983212,
+      "gain_pp_mean": 12.503927856281951,
+      "n_improved": 39
+    },
+    "lodo_drop0pct_3trial": {
+      "n": 39,
+      "base_r2_mean": -0.01454297226602928,
+      "cal_r2_mean": 0.15798391656470376,
+      "gain_pp_mean": 17.252688883073304,
+      "n_improved": 39
+    },
+    "lodo_drop10pct_1trial": {
+      "n": 195,
+      "base_r2_mean": -0.014359395685665405,
+      "cal_r2_mean": 0.10129995791589896,
+      "gain_pp_mean": 11.565935360156434,
+      "n_improved": 193
+    },
+    "lodo_drop10pct_3trial": {
+      "n": 195,
+      "base_r2_mean": -0.017533684573031796,
+      "cal_r2_mean": 0.1474798745955604,
+      "gain_pp_mean": 16.501355916859218,
+      "n_improved": 194
+    },
+    "lodo_drop20pct_1trial": {
+      "n": 195,
+      "base_r2_mean": 0.005411094984409805,
+      "cal_r2_mean": 0.08935890595279249,
+      "gain_pp_mean": 8.394781096838267,
+      "n_improved": 191
+    },
+    "lodo_drop20pct_3trial": {
+      "n": 195,
+      "base_r2_mean": 0.0031509697169941576,
+      "cal_r2_mean": 0.13506451029174,
+      "gain_pp_mean": 13.191354057474582,
+      "n_improved": 194
+    },
+    "lodo_drop30pct_1trial": {
+      "n": 195,
+      "base_r2_mean": 0.005318087274402691,
+      "cal_r2_mean": 0.08423951551370543,
+      "gain_pp_mean": 7.892142823930272,
+      "n_improved": 177
+    },
+    "lodo_drop30pct_3trial": {
+      "n": 195,
+      "base_r2_mean": 0.0026101023355015337,
+      "cal_r2_mean": 0.1261463919448721,
+      "gain_pp_mean": 12.353628960937058,
+      "n_improved": 195
+    },
+    "lodo_drop50pct_1trial": {
+      "n": 195,
+      "base_r2_mean": -0.04066349756247244,
+      "cal_r2_mean": 0.0390973204524221,
+      "gain_pp_mean": 7.976081801489454,
+      "n_improved": 178
+    },
+    "lodo_drop50pct_3trial": {
+      "n": 195,
+      "base_r2_mean": -0.04402387801390619,
+      "cal_r2_mean": 0.0767083032965405,
+      "gain_pp_mean": 12.07321813104467,
+      "n_improved": 193
+    }
+  }
+}

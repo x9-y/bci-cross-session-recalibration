@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.1 — 2026-12-20
+
+- Added multi-session source decoders for FALCON H1 calibration: leave-one-session-out and leave-one-date-out, with 1/2/3/5 target trials under the official-style metric.
+- Added sequential online calibration curves with multi-session source decoders.
+- Added an exploratory causal streaming EA experiment: naive running covariance failed, while a source-covariance-prior blend (λ=0.75) outperformed raw and full EA on held-in post-burn-in bins.
+- Added EEG preprocessing sensitivity across band-pass (8–30 / 4–40 Hz) and epoch windows (0.5–3.5 / 0.2–2.8 s).
+- Added statistical robustness analysis (Holm correction, bootstrap CIs, paired effect sizes).
+- Added H1 test-time unit-dropout robustness (0–50% units removed) for output calibration.
+- Added causal EA burn-in (250/500/1000 bins) and full-eval-mask hybrid validation.
+- Added official-metric label-free output alignment comparison.
+- Added CSP component-count sensitivity (4/8/12; BCI IV 2b clamped to 3 channels).
+
 ## 0.2.0 — 2026-12-19
 
 - Added Zhou2016 (4 participants, 3-class motor imagery, 3 sessions) as a fourth public EEG dataset; RA-TS 67.2% → 79.3%, +10% labels 82.0%.
