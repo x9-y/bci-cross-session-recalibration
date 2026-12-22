@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BCI Cross-Session Recalibration — benchmark and analyses</title>
+  <meta name="description" content="Open-source cross-session recalibration benchmark for scalp EEG motor-imagery and FALCON H1 intracortical BCIs.">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Open-source research benchmark · v0.2.2</span>
+      <h1>BCI Cross-Session<br>Recalibration</h1>
+      <p class="lead">
+        How much can we recover when neural signals drift across sessions — and how little target-session
+        labelled data do we actually need? A reproducible benchmark on five public EEG datasets and
+        FALCON H1 intracortical data.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/x9-y/bci-cross-session-recalibration">View GitHub repository</a>
+        <a class="btn btn-ghost" href="https://github.com/x9-y/bci-cross-session-recalibration/releases/tag/v0.2.2">Release v0.2.2</a>
+        <a class="btn btn-ghost" href="https://github.com/x9-y/bci-cross-session-recalibration/blob/main/docs/manuscript.md">Read manuscript</a>
+      </div>
+      <div class="hero-meta">
+        Manuscript draft not peer reviewed · no hidden-test or clinical claims · data licenses and DUAs apply
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="section">
+      <div class="grid grid-3">
+        <div class="card">
+          <span class="tag">EEG</span>
+          <div class="stat">5 datasets</div>
+          <p>Four MOABB benchmarks plus Kaya2018 via the NEMAR mirror. RA-TS improves over CSP+LDA on every dataset.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Label efficiency</span>
+          <div class="stat">5% ≈ 10%</div>
+          <p>On the original four datasets, using 5% target-session labels matched 10% for RA-TS calibration.</p>
+        </div>
+        <div class="card">
+          <span class="tag">FALCON H1</span>
+          <div class="stat">0.298 R²</div>
+          <p>Exploratory MLP with three target calibration trials on held-in LODO sessions; tuned on held-in targets, not a hidden-test result.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="eeg">
+      <h2>EEG cross-session benchmark</h2>
+      <p class="sub">
+        Mean cross-session accuracy across all ordered session pairs. Kaya2018 uses 1 s trials and five participants
+        with multiple usable sessions. Within-session values are shown as an optimistic reference.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dataset</th>
+              <th class="num">Subjects</th>
+              <th class="num">Within-session</th>
+              <th class="num">Baseline</th>
+              <th class="num">EA</th>
+              <th class="num">RA-TS</th>
+              <th class="num">RA-TS + 10% labels</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>BCI IV 2a (4-class)</td>
+              <td class="num">9</td><td class="num">68.2%</td><td class="num">60.6%</td>
+              <td class="num">63.7%</td><td class="num">70.4%</td><td class="num"><strong>75.2%</strong></td>
+            </tr>
+            <tr>
+              <td>BNCI2015-001 (2-class)</td>
+              <td class="num">12</td><td class="num">81.4%</td><td class="num">75.6%</td>
+              <td class="num">78.8%</td><td class="num">81.6%</td><td class="num"><strong>83.4%</strong></td>
+            </tr>
+            <tr>
+              <td>BCI IV 2b (2-class)</td>
+              <td class="num">9</td><td class="num">67.0%</td><td class="num">62.6%</td>
+              <td class="num">64.3%</td><td class="num">65.8%</td><td class="num"><strong>68.9%</strong></td>
+            </tr>
+            <tr>
+              <td>Zhou2016 (3-class)</td>
+              <td class="num">4</td><td class="num">80.0%</td><td class="num">67.2%</td>
+              <td class="num">75.2%</td><td class="num">79.3%</td><td class="num"><strong>82.0%</strong></td>
+            </tr>
+            <tr class="highlight">
+              <td>Kaya2018 (3-class, 1 s)</td>
+              <td class="num">5</td><td class="num">55.7%</td><td class="num">43.2%</td>
+              <td class="num">45.8%</td><td class="num">49.9%</td><td class="num"><strong>58.9%</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub" style="margin-top:12px;font-size:0.86rem">
+        Kaya2018: RA-TS vs baseline +6.8 pp (p ≈ 0.0069); 10% labels vs same-test no-label +8.3 pp (p ≈ 0.0059);
+        exploratory, n = 5, not in the multiple-comparison families.
+      </p>
+      <figure>
+        <img src="figures/eeg_label_efficiency.png" alt="Target-label efficiency curves for four EEG datasets">
+        <figcaption>RA-TS target-label efficiency: 5% labels matched 10% on the original four datasets.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="h1">
+      <h2>FALCON H1: small labels, large recovery</h2>
+      <p class="sub">
+        Intracortical H1 (T5, 176 units, 7-D velocity). Under the official-style metric (full eval_mask,
+        variance-weighted R²), raw cross-day decoding is severely negative; a tiny target calibration set
+        recovers much of the performance.
+      </p>
+      <div class="grid grid-2">
+        <div class="card">
+          <span class="tag">Multi-session source</span>
+          <h3>LODO baseline → 1/5 target trials</h3>
+          <div class="stat">−0.011 → 0.114 → 0.167</div>
+          <p>Leave-one-date-out source decoders remain effective; leave-one-session-out goes 0.106 → 0.128/0.186.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Hardware drift</span>
+          <h3>Calibration under missing units</h3>
+          <div class="stat">still positive</div>
+          <p>At 50% test-time unit dropout, 3-trial calibration reached 0.086 (LOSO) and 0.077 (LODO); calibration gains persisted at every dropout level.</p>
+        </div>
+      </div>
+      <figure>
+        <img src="figures/h1_unit_dropout.png" alt="H1 output calibration robustness to test-time unit dropout">
+        <figcaption>Test-time unit dropout 0–50%: zero-shot R² falls, but target-label calibration remains effective.</figcaption>
+      </figure>
+      <div class="note">
+        These are held-in cross-day results, not hidden-test scores. The stricter held-out-calib cross-file proxy
+        did not show a calibration gain. Several H1 analyses are exploratory and tuned on held-in targets.
+      </div>
+    </section>
+
+    <section class="section" id="methods">
+      <h2>What is in the repository</h2>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>Methods</h3>
+          <ul class="clean">
+            <li>CSP+LDA, EA, RA-TS, CORAL</li>
+            <li>Target-label calibration</li>
+            <li>Output affine calibration</li>
+            <li>Online and meta-calibration</li>
+            <li>Linear and nonlinear decoders</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Robustness</h3>
+          <ul class="clean">
+            <li>Band-pass and epoch windows</li>
+            <li>CSP component counts</li>
+            <li>Holm correction / bootstrap CIs</li>
+            <li>Unit dropout, shared-unit loss, gain drift</li>
+            <li>Causal streaming EA</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Reproducibility</h3>
+          <ul class="clean">
+            <li>Installable Python package</li>
+            <li>Scripts and archived results</li>
+            <li>EEG datasets via MOABB/NEMAR</li>
+            <li>H1 data under DUA</li>
+            <li>Raw data are not redistributed</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="links">
+      <h2>Read more</h2>
+      <div class="links">
+        <a class="link-card" href="https://github.com/x9-y/bci-cross-session-recalibration/blob/main/docs/manuscript.md">
+          <strong>Manuscript draft</strong>
+          <span>Formal manuscript with methods, results, limitations, and references</span>
+        </a>
+        <a class="link-card" href="https://github.com/x9-y/bci-cross-session-recalibration/blob/main/docs/results-summary.md">
+          <strong>Results summary</strong>
+          <span>All headline tables and exploratory analyses</span>
+        </a>
+        <a class="link-card" href="https://github.com/x9-y/bci-cross-session-recalibration/blob/main/docs/data-and-ethics.md">
+          <strong>Data and ethics</strong>
+          <span>Licenses, data-use agreements, and scope</span>
+        </a>
+        <a class="link-card" href="https://github.com/x9-y/bci-cross-session-recalibration/blob/main/docs/h2-feasibility.md">
+          <strong>FALCON H2 feasibility</strong>
+          <span>Data and environment assessment; no H2 score claimed</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>
+        Research prototype only. Not a medical device and not a clinical claim. No hidden-test or official
+        FALCON leaderboard result is claimed. Code is MIT-licensed; external data retain their original licenses.
+      </p>
+      <p>
+        <a href="https://github.com/x9-y/bci-cross-session-recalibration">GitHub</a> ·
+        <a href="https://github.com/x9-y/bci-cross-session-recalibration/releases/tag/v0.2.2">Release v0.2.2</a> ·
+        <a href="https://github.com/x9-y/bci-cross-session-recalibration/blob/main/README.zh-CN.md">中文 README</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

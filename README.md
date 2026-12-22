@@ -2,6 +2,8 @@
 
 A compact, reproducible benchmark for **cross-session drift in EEG motor-imagery BCIs**, together with material and analyses on **label-efficient recalibration for intracortical BCIs**.
 
+**Project homepage:** <https://x9-y.github.io/bci-cross-session-recalibration/>
+
 > Research prototype only. Not a medical device, not a clinical claim, and not an official FALCON submission.
 
 ## What is in this repository

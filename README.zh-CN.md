@@ -2,6 +2,8 @@
 
 一个面向**头皮 EEG 运动想象 BCI 跨 session 漂移**的小型、可复现基准，并附带**有创 BCI 低标签再校准**的分析摘要。
 
+**项目主页：** <https://x9-y.github.io/bci-cross-session-recalibration/>
+
 > 研究原型，不是医疗器械，不是临床结论，也不是官方 FALCON 提交结果。
 
 ## 内容
