@@ -44,12 +44,12 @@ If the methods hold on independent longitudinal data, this would turn a promisin
 ## What we are not claiming
 
 - This is not a medical device or treatment.
-- We have not accessed the official FALCON hidden test set.
-- Current results are exploratory, partly based on draft data and simple linear decoders, and the positive official-style calibration result is held-in cross-day evidence only.
+- We have accessed the official FALCON hidden test through EvalAI: calibrated and base H1 submissions are essentially tied (Held Out R² 0.1266 vs 0.1261), so we do not claim hidden-test calibration gain.
+- Current results are partly exploratory and based on simple linear decoders; the positive official-style calibration result is held-in cross-day evidence only.
 
 ## Timing and next step
 
 We propose a 30-minute call to discuss data availability, scope, and feasibility. If there is a fit, a 6–12 month retrospective study could be scoped with clear milestones.
 
-**Contact:** [name / affiliation / email]  
-**Repository:** [URL]
+**Contact:** Bingqi Xiong, Anxiang County Vocational Secondary School, 2182883968@qq.com  
+**Repository:** https://github.com/x9-y/bci-cross-session-recalibration

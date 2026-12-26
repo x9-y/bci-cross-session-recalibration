@@ -25,7 +25,8 @@ ENV EVAL_DATA_PATH "/dataset/evaluation_data"
 # Submission settings.
 ENV EVALUATION_LOC remote
 ENV SPLIT h1
-ENV PHASE test
+ARG PHASE=test
+ENV PHASE ${PHASE}
 ENV BATCH_SIZE 1
 
 WORKDIR /workspace

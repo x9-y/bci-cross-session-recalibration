@@ -25,8 +25,7 @@ python -m bci_drift_pipeline --list-datasets
 在仓库根目录（本文件所在工作区）运行：
 
 ```powershell
-& 'C:\Users\admin\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe' `
-  -m bci_drift_pipeline `
+python -m bci_drift_pipeline `
   --dataset BNCI2014_001 `
   --subjects 1-9 `
   --methods baseline,ea,ra_ts,coral,csp_cal,ra_ts_cal `
@@ -37,8 +36,7 @@ python -m bci_drift_pipeline --list-datasets
 快速单被试试跑：
 
 ```powershell
-& 'C:\Users\admin\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe' `
-  -m bci_drift_pipeline `
+python -m bci_drift_pipeline `
   --dataset BNCI2014_001 --subjects 1 `
   --methods baseline,ra_ts,ra_ts_cal --cal-fracs 0.10
 ```

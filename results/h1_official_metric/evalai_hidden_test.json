@@ -1,0 +1,52 @@
+{
+  "benchmark": "FALCON",
+  "challenge_id": 2319,
+  "phase": "test",
+  "team": "xai",
+  "date": "2026-12-26",
+  "submissions": {
+    "calibrated": {
+      "submission_id": 592674,
+      "image": "falcon-h1-fewshot (PHASE=test)",
+      "result": {
+        "test_split_h1": {
+          "Normalized Latency": 0.19871834339428945,
+          "Held Out R2 Mean": 0.12662159129316147,
+          "Held Out R2 Std.": 0.025127572109855827,
+          "Held In R2 Mean": 0.1709228578060702,
+          "Held In R2 Std.": 0.025826137861733937
+        }
+      }
+    },
+    "base": {
+      "submission_id": 592676,
+      "image": "falcon-h1-base (identity calibration)",
+      "result": {
+        "test_split_h1": {
+          "Normalized Latency": 0.16832278113719726,
+          "Held Out R2 Mean": 0.126106174163164,
+          "Held Out R2 Std.": 0.022143212959178107,
+          "Held In R2 Mean": 0.1709228578060702,
+          "Held In R2 Std.": 0.025826137861733937
+        }
+      }
+    }
+  },
+  "calibrated_minus_base": {
+    "Held Out R2 Mean": 0.0005154171300141,
+    "Held Out R2 Std.": 0.00298435915067772,
+    "Held In R2 Mean": 0.0,
+    "Normalized Latency": 0.0303955622570922
+  },
+  "minival_calibrated": {
+    "submission_id": 592670,
+    "Held In R2 Mean": 0.1936781347294453,
+    "Held In R2 Std.": 0.04046115674462984,
+    "Normalized Latency": 0.2052308901090239,
+    "local_docker_reference": {
+      "Held In R2 Mean": 0.19367639968792597,
+      "Held In R2 Std.": 0.04045885877609614,
+      "Normalized Latency": 0.09751091324804391
+    }
+  }
+}

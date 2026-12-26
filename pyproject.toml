@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bci-cross-session-recalibration"
-version = "0.2.2"
+version = "0.2.3"
 description = "Cross-session drift benchmark and calibration pipeline for EEG motor-imagery BCIs"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
-authors = [{name = "BCI Cross-Session Recalibration Project"}]
+authors = [{name = "Bingqi Xiong", email = "2182883968@qq.com"}]
 dependencies = [
   "numpy>=1.24",
   "pandas>=2.0",

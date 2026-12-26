@@ -4,7 +4,9 @@ A compact, reproducible benchmark for **cross-session drift in EEG motor-imagery
 
 **Project homepage:** <https://x9-y.github.io/bci-cross-session-recalibration/>
 
-> Research prototype only. Not a medical device, not a clinical claim, and not an official FALCON submission.
+**Author:** Bingqi Xiong (熊柄棋), Anxiang County Vocational Secondary School · [GitHub](https://github.com/x9-y)
+
+> Research prototype only. Not a medical device and not a clinical claim. Official FALCON EvalAI minival and hidden-test scores are reported; see `results/h1_official_metric/evalai_hidden_test.json`.
 
 ## What is in this repository
 
@@ -93,6 +95,7 @@ The project also contains exploratory analyses on FALCON H1 (intracortical Utah 
 
 - FALCON H1 (draft; T5, 176 units, 7-D velocity): under the official-style metric (full eval_mask, variance-weighted R²), raw cross-day R² is −1.71 and EA reduces this to −0.60. Across all 13 held-in sessions (156 ordered cross-day pairs), per-dimension output affine calibration with 1/2/3/5 target trials raises raw from about −1.56 to +0.023/+0.051/+0.061/+0.067 and EA from −0.58 to +0.017/+0.040/+0.050/+0.055 (all 468/468 cases improved at every budget). Multi-session source decoders show the same direction: leave-one-session-out 0.106 → 0.128/0.186 and leave-one-date-out −0.011 → 0.114/0.167 with 1/5 trials. With a one-trial budget, maximum predicted variance gave R² 0.026 versus 0.018 for a random trial (oracle 0.048). A stricter held-out-calib cross-file test did not show a gain, so the hidden test remains decisive.
 - Official FALCON local minival baseline (official sklearn sample decoder): **Held In R² Mean = 0.1937 ± 0.0405**.
+- **Official EvalAI hidden test (2026-12-26):** calibrated image Held Out R² = **0.1266 ± 0.0251** vs base 0.1261 ± 0.0221 (difference +0.0005, essentially tied); Held In R² = 0.1709 for both. Held-in calibration gains did not transfer to the hidden held-out sessions. Minival Docker score matched EvalAI (0.193676 vs 0.193678). Exact results: `results/h1_official_metric/evalai_hidden_test.json`.
 - Exploratory LODO nonlinear comparison: MLP zero-shot R² 0.161 vs Ridge −0.009; MLP +3 target trials 0.298 (Ridge 0.160). Hyperparameters were tuned on held-in targets; see `docs/results-summary.md`.
 - Official hidden held-out test data are not available locally; the FALCON H1 data are subject to a Data Use Agreement and are not redistributed here.
 
@@ -103,7 +106,7 @@ The H1 analysis scripts are included under [experiments/h1/](experiments/h1/). T
 - Research code; no clinical use.
 - The evaluated methods are transductive where noted (they use unlabeled target-session data), not "zero target data".
 - Headline EEG numbers come from public datasets with a specific preprocessing and simple classifiers; they are not state-of-the-art claims.
-- The invasive H1 results are exploratory, use draft data and simple linear models, and are not official FALCON leaderboard results.
+- The official FALCON EvalAI test-phase scores are reported in `docs/results-summary.md`; other H1 analyses are exploratory and are not separate leaderboard submissions.
 - Media/figures and labels are provided as-is; no guarantee of fitness for a particular purpose.
 
 ## Data and license
@@ -124,12 +127,12 @@ We are looking for collaborators with access to **longitudinal intracortical BCI
 For now, cite this repository as:
 
 ```bibtex
-@software{bci_cross_session_recalibration_2026,
+@software{xiong_bci_cross_session_recalibration_2026,
+  author = {Xiong, Bingqi},
   title  = {BCI Cross-Session Recalibration},
   year   = {2026},
   note   = {Research prototype and benchmark},
-  version = {0.2.2}
+  version = {0.2.3},
+  url = {https://github.com/x9-y/bci-cross-session-recalibration}
 }
 ```
-
-Update author and repository URL before public release.

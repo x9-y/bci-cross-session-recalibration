@@ -1,6 +1,6 @@
 # Results summary
 
-> All numbers are from exploratory analyses. They are not clinical claims and are not official FALCON leaderboard scores.
+> Most numbers are from exploratory analyses; section 2.4 reports official EvalAI test-phase scores. None are clinical claims.
 
 ## 1. Scalp EEG cross-session drift
 
@@ -154,7 +154,7 @@ As a local held-out proxy, output affine calibration was fitted on one held-out-
 
 In-sample calibration on the same held-out files raised the official held-out proxy from 0.1045 to 0.1151, but this is not a held-out validation. An earlier analysis using a custom per-dimension R² that excluded still bins gave 0.125 → 0.144; that is not the official FALCON metric and should not be used as evidence for the official benchmark.
 
-A small robustness sweep was also run under the same official-style metric: per-file intercept 0.1046, global affine 0.1053, global intercept 0.1048, and a 50% shrinkage toward the per-file affine 0.1056, compared with base 0.1040. These differences are negligible, so we stopped further calibration tuning. The calibrated and uncalibrated images remain an A/B pair for the hidden test.
+A small robustness sweep was also run under the same official-style metric: per-file intercept 0.1046, global affine 0.1053, global intercept 0.1048, and a 50% shrinkage toward the per-file affine 0.1056, compared with base 0.1040. These differences are negligible, so we stopped further calibration tuning. The calibrated and uncalibrated images were later submitted as an A/B pair to the official hidden test (section 2.4).
 
 ### 2.3 Official FALCON local evaluation
 
@@ -164,7 +164,7 @@ Official sklearn sample decoder and evaluator, local minival:
 - Normalized Latency: 0.1010
 - Official training CV Fit score: 0.19
 
-This baseline is not directly comparable to the self-built within-session R² ≈ 0.54 or to the cross-session numbers above: it uses the official protocol, and local minival contains only held-in data. The hidden held-out test set is not available locally.
+This baseline is not directly comparable to the self-built within-session R² ≈ 0.54 or to the cross-session numbers above: it uses the official protocol, and local minival contains only held-in data. The official hidden test was later accessed via EvalAI; results are in section 2.4.
 
 As an integration check, a minimal custom decoder was served through the official evaluator: raw predictions scored 0.1403 and raw + label-free output alignment scored 0.1017 Held In R². Both were below the official sklearn baseline (0.1937). The custom decoder is an offline/transductive adapter for local integration testing, not a streaming leaderboard submission, and this comparison does not test the few-shot calibration methods.
 
@@ -175,7 +175,22 @@ As a local held-out proxy, all 14 held-out-calib sessions (each with 3 trials) w
 
 This is a local proxy, not the official hidden held-out test. Held-out-calib sessions are intended for few-shot calibration and are very short; these numbers should therefore be treated as exploratory.
 
-For the streaming sklearn-base submission (`submission/h1_fewshot/`), a cross-file output-calibration test was run under the official-style variance-weighted R² on the full `eval_mask`: base 0.104 → calibrated 0.102 (14 folds), i.e. no average improvement. In-sample calibration on the same held-out files raised the official held-out proxy from 0.1045 to 0.1151, but this is not a held-out validation. The benefit of output calibration under the official metric is therefore uncertain and remains to be tested on the hidden test set.
+For the streaming sklearn-base submission (`submission/h1_fewshot/`), a cross-file output-calibration test was run under the official-style variance-weighted R² on the full `eval_mask`: base 0.104 → calibrated 0.102 (14 folds), i.e. no average improvement. In-sample calibration on the same held-out files raised the official held-out proxy from 0.1045 to 0.1151, but this is not a held-out validation. The official hidden test later confirmed that the calibration did not improve held-out performance.
+
+### 2.4 Official FALCON EvalAI hidden test (2026-12-26)
+
+Team `xai` submitted both H1 images to the official FALCON test phase (challenge 2319):
+
+| Submission | Held Out R² Mean | Held Out R² Std. | Held In R² Mean | Held In R² Std. | Normalized Latency |
+|---|---:|---:|---:|---:|---:|
+| Calibrated (`falcon-h1-fewshot`, ID 592674) | 0.12662 | 0.02513 | 0.17092 | 0.02583 | 0.19872 |
+| Base / identity (`falcon-h1-base`, ID 592676) | 0.12611 | 0.02214 | 0.17092 | 0.02583 | 0.16832 |
+
+- Minival integration check: local Docker Held In R² 0.193676 vs EvalAI minival 0.193678.
+- Hidden-test calibrated-minus-base Held Out R² difference: **+0.00052** (essentially tied).
+- Held In R² is identical for the two images (the calibration only targets held-out sessions).
+- Therefore, per-session output calibration did **not** transfer to hidden held-out sessions, despite strong held-in gains. The stricter held-out-calib cross-file proxy had already suggested this.
+- Exact results: `results/h1_official_metric/evalai_hidden_test.json`.
 
 ## 3. Long-term intracortical data (BrainGate, 20 years)
 

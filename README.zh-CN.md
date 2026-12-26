@@ -4,7 +4,9 @@
 
 **项目主页：** <https://x9-y.github.io/bci-cross-session-recalibration/>
 
-> 研究原型，不是医疗器械，不是临床结论，也不是官方 FALCON 提交结果。
+**作者：** 熊柄棋（Bingqi Xiong），安乡县职业中专学校 · [GitHub](https://github.com/x9-y)
+
+> 研究原型，不是医疗器械，也不是临床结论。官方 FALCON EvalAI minival 和 hidden test 分数已报告；见 `results/h1_official_metric/evalai_hidden_test.json`。
 
 ## 内容
 
@@ -64,6 +66,7 @@ python -m bci_drift_pipeline --dataset BNCI2014_001 --subjects 1 `
 
 - FALCON H1（draft；T5，176 units，7 维速度）：在官方风格 metric（完整 eval_mask、variance-weighted R²）下，零样本跨日 raw R² 为 −1.71，EA 可提到 −0.60；在全部 13 个 held-in session（156 个有序跨日对）上，只用 1/2/3/5 个目标 trial 的逐维输出仿射校准可把 raw 从约 −1.56 提到 +0.023/+0.051/+0.061/+0.067、EA 从 −0.58 提到 +0.017/+0.040/+0.050/+0.055（每个预算下 468/468 个 pair×seed 改善）。多 session 源模型上方向一致：leave-one-session-out 0.106 → 0.128/0.186、leave-one-date-out −0.011 → 0.114/0.167（1/5 个 trial）。只标 1 个 trial 时，按预测方差最大选择得到 R² 0.026（随机 0.018，oracle 0.048）。更严格的 held-out-calib 跨文件测试没有显示收益，隐藏测试仍是决定性的。
 - 官方 FALCON local minival baseline（官方 sklearn sample decoder）：**Held In R² Mean = 0.1937 ± 0.0405**。
+- **官方 EvalAI hidden test（2026-12-26）**：校准版 Held Out R² = **0.1266 ± 0.0251**，base 为 0.1261 ± 0.0221（差 +0.0005，基本持平）；两者 Held In R² 均为 0.1709。held-in 上的校准收益没有迁移到 hidden held-out。local minival 与 EvalAI 一致（0.193676 vs 0.193678）。结果见 `results/h1_official_metric/evalai_hidden_test.json`。
 - 官方 hidden held-out 测试本地不可得；FALCON H1 数据有 Data Use Agreement，不能再分发。
 
 有创 H1 的分析脚本已放在 [experiments/h1/](experiments/h1/)；FALCON 原始数据与特征缓存受 DUA 限制不随仓库分发。中文详细报告另行维护，主要结果见 [docs/results-summary.md](docs/results-summary.md)。

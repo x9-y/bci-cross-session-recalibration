@@ -10,7 +10,7 @@
 <body>
   <header class="hero">
     <div class="wrap">
-      <span class="eyebrow">Open-source research benchmark · v0.2.2</span>
+      <span class="eyebrow">Open-source research benchmark · v0.2.3</span>
       <h1>BCI Cross-Session<br>Recalibration</h1>
       <p class="lead">
         How much can we recover when neural signals drift across sessions — and how little target-session
@@ -19,11 +19,12 @@
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://github.com/x9-y/bci-cross-session-recalibration">View GitHub repository</a>
-        <a class="btn btn-ghost" href="https://github.com/x9-y/bci-cross-session-recalibration/releases/tag/v0.2.2">Release v0.2.2</a>
+        <a class="btn btn-ghost" href="https://github.com/x9-y/bci-cross-session-recalibration/releases/tag/v0.2.3">Release v0.2.3</a>
         <a class="btn btn-ghost" href="https://github.com/x9-y/bci-cross-session-recalibration/blob/main/docs/manuscript.md">Read manuscript</a>
       </div>
       <div class="hero-meta">
-        Manuscript draft not peer reviewed · no hidden-test or clinical claims · data licenses and DUAs apply
+        Bingqi Xiong · Anxiang County Vocational Secondary School<br>
+        Manuscript draft not peer reviewed · official EvalAI hidden-test scores reported · no clinical claims
       </div>
     </div>
   </header>
@@ -133,8 +134,11 @@
         <figcaption>Test-time unit dropout 0–50%: zero-shot R² falls, but target-label calibration remains effective.</figcaption>
       </figure>
       <div class="note">
-        These are held-in cross-day results, not hidden-test scores. The stricter held-out-calib cross-file proxy
-        did not show a calibration gain. Several H1 analyses are exploratory and tuned on held-in targets.
+        <strong>Official EvalAI hidden test (2026-12-26):</strong> the calibrated image reached Held Out R²
+        0.1266 ± 0.0251 vs 0.1261 ± 0.0221 for the base image (difference +0.0005, essentially tied). The
+        held-in calibration gain did <strong>not</strong> transfer to hidden held-out sessions. The local Docker
+        minival score matched EvalAI (0.193676 vs 0.193678). Several other H1 analyses are exploratory and tuned
+        on held-in targets.
       </div>
     </section>
 
@@ -200,12 +204,12 @@
   <footer>
     <div class="wrap">
       <p>
-        Research prototype only. Not a medical device and not a clinical claim. No hidden-test or official
-        FALCON leaderboard result is claimed. Code is MIT-licensed; external data retain their original licenses.
+        Research prototype only. Not a medical device and not a clinical claim. Official FALCON EvalAI hidden-test
+        scores are reported in the project results. Code is MIT-licensed; external data retain their original licenses.
       </p>
       <p>
         <a href="https://github.com/x9-y/bci-cross-session-recalibration">GitHub</a> ·
-        <a href="https://github.com/x9-y/bci-cross-session-recalibration/releases/tag/v0.2.2">Release v0.2.2</a> ·
+        <a href="https://github.com/x9-y/bci-cross-session-recalibration/releases/tag/v0.2.3">Release v0.2.3</a> ·
         <a href="https://github.com/x9-y/bci-cross-session-recalibration/blob/main/README.zh-CN.md">中文 README</a>
       </p>
     </div>

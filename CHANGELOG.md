@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.3 — 2026-12-26
+
+- Submitted FALCON H1 calibrated and base images to the official EvalAI test phase (challenge 2319).
+- Minival integration check matched the local Docker score: Held In R² 0.193678 remote vs 0.193676 local.
+- Official hidden test: calibrated Held Out R² 0.1266 ± 0.0251 vs base 0.1261 ± 0.0221 (difference +0.0005, essentially tied); Held In R² 0.1709 for both. Held-in calibration gains did not transfer to hidden held-out sessions.
+- Added `results/h1_official_metric/evalai_hidden_test.json`, updated submission README, paper, results summary, README, and website.
+- Dockerfile now accepts build-time `PHASE` (`minival` or `test`) so minival and test images can be built correctly.
+
 ## 0.2.2 — 2026-12-20
 
 - Added Kaya2018 as a fifth public EEG dataset via the NEMAR mirror (five cross-session participants; 1 s trials): baseline 43.2%, RA-TS 49.9%, RA-TS + 10% labels 58.9%.

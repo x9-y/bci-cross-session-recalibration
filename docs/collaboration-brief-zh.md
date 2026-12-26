@@ -44,12 +44,12 @@
 ## 我们不是什么
 
 - 不是医疗器械或临床治疗；
-- 未获得 FALCON 官方隐藏测试集；
-- 当前结果仍是探索性的，部分基于 draft 数据和简单线性 decoder；官方风格 metric 下的校准正结果仅限 held-in 跨日证据。
+- 已通过 EvalAI 获得 FALCON 官方隐藏测试结果：calibrated 与 base 的 H1 提交基本持平（Held Out R² 0.1266 vs 0.1261），因此不宣称 hidden-test 校准收益；
+- 当前部分结果仍是探索性的，基于简单线性 decoder；官方风格 metric 下的校准正结果仅限 held-in 跨日证据。
 
 ## 下一步
 
 希望安排 30 分钟线上交流，讨论数据可用性、范围和可行性。如果匹配，可以按 6–12 个月的回顾性研究来规划里程碑。
 
-**联系人：** [姓名 / 单位 / 邮箱]  
-**仓库：** [URL]
+**联系人：** 熊柄棋，安乡县职业中专学校，2182883968@qq.com  
+**仓库：** https://github.com/x9-y/bci-cross-session-recalibration

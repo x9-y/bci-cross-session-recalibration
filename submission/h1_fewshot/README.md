@@ -80,11 +80,24 @@ Results:
 - cross-file calibrated (per-file affine): 0.102
 - in-sample calibrated on held-out-calib (same files used for fitting): 0.1151
 
-The cross-file protocol showed no average gain under the official-style metric, while in-sample calibration improved. The hidden test was not available, so the real benefit of the calibration remains uncertain. The earlier positive 0.125 → 0.144 cross-file result used a different custom metric that excluded still bins; it should not be confused with the official metric.
+The cross-file protocol showed no average gain under the official-style metric, while in-sample calibration improved. The official hidden test later confirmed no meaningful calibration gain (see the EvalAI results section below). The earlier positive 0.125 → 0.144 cross-file result used a different custom metric that excluded still bins; it should not be confused with the official metric.
 
 A robustness sweep gave per-file intercept 0.1046, global affine 0.1053, global intercept 0.1048, and 50% shrinkage 0.1056, versus base 0.1040. These differences are negligible, so no further calibration tuning is planned before submitting the two A/B images.
 
 For context, the held-in all-session calibration experiment under the same official-style metric was strongly positive: across 13 sessions / 156 pairs / 3 seeds, raw improved to +0.023, +0.051, +0.061, and +0.067 with 1/2/3/5 target trials, and EA to +0.017, +0.040, +0.050, and +0.055, with all 468/468 cases improving at each budget. The held-out-calib cross-file test above is a stricter and shorter proxy; the hidden test is the deciding evaluation.
+
+## Official EvalAI results (2026-12-26)
+
+Team `xai` submitted the calibrated and uncalibrated H1 images to the FALCON EvalAI challenge (challenge 2319). The official test-phase results are recorded in `results/h1_official_metric/evalai_hidden_test.json`.
+
+| Submission | Held Out R² Mean | Held Out R² Std. | Held In R² Mean | Normalized Latency |
+|---|---:|---:|---:|---:|
+| Calibrated (`falcon-h1-fewshot`, ID 592674) | 0.12662 | 0.02513 | 0.17092 | 0.19872 |
+| Base / identity calibration (`falcon-h1-base`, ID 592676) | 0.12611 | 0.02214 | 0.17092 | 0.16832 |
+
+The calibrated version differed by only **+0.00052** on Held Out R² Mean (essentially tied with the base image). Thus, despite strong held-in calibration results, the per-session output calibration did **not** transfer to the official hidden held-out sessions. This is consistent with the stricter held-out-calib cross-file proxy. The local minival Docker check also matched EvalAI's minival score (0.193676 local vs 0.193678 remote).
+
+The minival and test images must be built with the matching `PHASE` environment variable. The Dockerfile now accepts `--build-arg PHASE=minival` (or `test`); submitting a `PHASE=test` image to the minival phase causes a missing-session error on the server.
 
 ## Notes
 
